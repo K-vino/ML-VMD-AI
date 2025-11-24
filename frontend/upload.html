@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dataset - ML VMD AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .upload-container {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .upload-zone {
+            background: var(--card-bg);
+            border: 3px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--secondary-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .dataset-preview {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .dataset-preview.active {
+            display: block;
+        }
+
+        .preview-table {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-color);
+            font-weight: 600;
+        }
+
+        .dataset-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .ai-insights {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ML VMD AI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="algorithms.html">Algorithms</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="upload.html" class="active">Upload Dataset</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="upload-container">
+        <h1><i class="fas fa-cloud-upload-alt"></i> Upload Your Dataset</h1>
+        <p style="opacity: 0.7; margin-bottom: 2rem;">Upload a CSV file to analyze and train models</p>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="upload-zone">
+            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+            <h2>Drag & Drop your CSV file here</h2>
+            <p style="opacity: 0.7; margin: 1rem 0;">or</p>
+            <button class="btn btn-primary">Browse Files</button>
+            <input type="file" id="file-input" accept=".csv" hidden>
+            <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 1rem;">Supported format: CSV (Max 10MB)</p>
+        </div>
+
+        <!-- Dataset Preview -->
+        <div class="dataset-preview" id="dataset-preview">
+            <h2><i class="fas fa-table"></i> Dataset Preview</h2>
+
+            <!-- Stats -->
+            <div class="dataset-stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="row-count">0</div>
+                    <div style="opacity: 0.7; font-size: 0.9rem;">Rows</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="col-count">0</div>
+                    <div style="opacity: 0.7; font-size: 0.9rem;">Columns</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="missing-count">0</div>
+                    <div style="opacity: 0.7; font-size: 0.9rem;">Missing Values</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="file-size">0 KB</div>
+                    <div style="opacity: 0.7; font-size: 0.9rem;">File Size</div>
+                </div>
+            </div>
+
+            <!-- Table Preview -->
+            <div class="preview-table">
+                <h3 style="margin-top: 1.5rem;">First 5 Rows:</h3>
+                <table id="preview-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="ai-insights">
+                <h3><i class="fas fa-robot"></i> AI Data Insights</h3>
+                <p id="ai-insights-text">Analyzing your dataset...</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="use-playground">
+                    <i class="fas fa-play"></i> Use in Playground
+                </button>
+                <button class="btn btn-secondary" id="download-cleaned">
+                    <i class="fas fa-download"></i> Download Cleaned Data
+                </button>
+                <button class="btn btn-outline" id="upload-new">
+                    <i class="fas fa-upload"></i> Upload New File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="owner-footer">
+        <div class="footer-content">
+            <div class="owner-info">
+                <h3>VINO K</h3>
+                <p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+            </div>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> vk5571859@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 63744 51778</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ML VMD AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gemini.js"></script>
+    <script>
+        const uploadZone = document.getElementById('upload-zone');
+        const fileInput = document.getElementById('file-input');
+        const datasetPreview = document.getElementById('dataset-preview');
+        let currentData = null;
+
+        // Click to browse
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.name.endsWith('.csv')) {
+                processFile(file);
+            } else {
+                alert('Please upload a CSV file');
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) processFile(file);
+        });
+
+        function processFile(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const text = e.target.result;
+                const lines = text.split('\n').filter(line => line.trim());
+                const headers = lines[0].split(',').map(h => h.trim());
+                const rows = lines.slice(1, 6).map(line => line.split(',').map(cell => cell.trim()));
+
+                currentData = { headers, rows, fullText: text };
+
+                // Update stats
+                document.getElementById('row-count').textContent = lines.length - 1;
+                document.getElementById('col-count').textContent = headers.length;
+                document.getElementById('file-size').textContent = (file.size / 1024).toFixed(2) + ' KB';
+
+                // Count missing values
+                let missing = 0;
+                lines.slice(1).forEach(line => {
+                    line.split(',').forEach(cell => {
+                        if (!cell.trim() || cell.trim().toLowerCase() === 'nan') missing++;
+                    });
+                });
+                document.getElementById('missing-count').textContent = missing;
+
+                // Render table
+                const thead = document.getElementById('table-head');
+                const tbody = document.getElementById('table-body');
+                thead.innerHTML = '<tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr>';
+                tbody.innerHTML = rows.map(row =>
+                    '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>'
+                ).join('');
+
+                // Show preview
+                datasetPreview.classList.add('active');
+
+                // Generate AI insights
+                generateInsights(headers, rows, missing);
+
+                // Store in localStorage
+                localStorage.setItem('uploadedDataset', text);
+            };
+            reader.readAsText(file);
+        }
+
+        async function generateInsights(headers, rows, missing) {
+            const prompt = `Analyze this dataset: ${headers.length} columns (${headers.join(', ')}), ${rows.length} sample rows, ${missing} missing values. Provide 3 brief insights and recommendations for ML modeling.`;
+
+            document.getElementById('ai-insights-text').textContent = 'Analyzing...';
+
+            if (window.askGemini) {
+                const insights = await window.askGemini(prompt);
+                document.getElementById('ai-insights-text').textContent = insights;
+            } else {
+                document.getElementById('ai-insights-text').textContent = '✓ Dataset looks good! Consider handling missing values before training.';
+            }
+        }
+
+        document.getElementById('use-playground').addEventListener('click', () => {
+            window.location.href = 'playground.html?dataset=custom';
+        });
+
+        document.getElementById('upload-new').addEventListener('click', () => {
+            datasetPreview.classList.remove('active');
+            fileInput.value = '';
+        });
+
+        document.getElementById('download-cleaned').addEventListener('click', () => {
+            if (currentData) {
+                const blob = new Blob([currentData.fullText], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'cleaned_dataset.csv';
+                a.click();
+            }
+        });
+    </script>
+</body>
+
+</html>

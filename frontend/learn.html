@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Algorithm - ML Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Specific styles for learn.html */
+        .learn-container {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .learn-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .learn-content {
+            flex-grow: 1;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            min-height: 80vh;
+        }
+
+        .algo-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .algo-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .algo-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .related-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .related-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .related-list a {
+            display: block;
+            padding: 0.8rem;
+            border-radius: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .related-list a:hover,
+        .related-list a.active {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ML Platform</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="algorithms.html" class="active">Algorithms</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="learn-container">
+        <!-- Sidebar: Related Algorithms -->
+        <aside class="learn-sidebar">
+            <h3><i class="fas fa-layer-group"></i> In this Category</h3>
+            <p id="category-name" class="text-muted" style="margin-bottom: 1rem; font-size: 0.9rem;">Loading...</p>
+            <ul class="related-list" id="related-algos">
+                <!-- Populated by JS -->
+            </ul>
+            <div style="margin-top: 2rem;">
+                <a href="algorithms.html" class="btn btn-outline full-width"><i class="fas fa-arrow-left"></i> Back to
+                    Catalog</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="learn-content">
+            <div id="algo-content">
+                <!-- Header -->
+                <div class="algo-header">
+                    <h1 class="algo-title" id="algo-title">Loading...</h1>
+                    <div class="algo-meta">
+                        <span class="badge" id="algo-difficulty">Difficulty</span>
+                        <span class="category-tag" id="algo-type">Type</span>
+                    </div>
+                    <p id="algo-desc" style="font-size: 1.1rem; line-height: 1.6;">Description loading...</p>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="#" id="playground-link" class="btn btn-primary"><i class="fas fa-play"></i> Try in
+                            Playground</a>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="theory">Theory & Math</button>
+                    ```html
+
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>Learn Algorithm - ML Platform</title>
+                        <link rel="stylesheet" href="css/style.css">
+                        <link rel="stylesheet"
+                            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                        <link
+                            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+                            rel="stylesheet">
+                        <style>
+                            /* Specific styles for learn.html */
+                            .learn-container {
+                                display: flex;
+                                gap: 2rem;
+                                padding: 2rem 5%;
+                                max-width: 1400px;
+                                margin: 0 auto;
+                            }
+
+                            .learn-sidebar {
+                                width: 300px;
+                                flex-shrink: 0;
+                                background: var(--card-bg);
+                                border-radius: 16px;
+                                padding: 1.5rem;
+                                border: 1px solid var(--border-color);
+                                height: fit-content;
+                                position: sticky;
+                                top: 100px;
+                            }
+
+                            .learn-content {
+                                flex-grow: 1;
+                                background: var(--card-bg);
+                                border-radius: 16px;
+                                padding: 2rem;
+                                border: 1px solid var(--border-color);
+                                min-height: 80vh;
+                            }
+
+                            .algo-header {
+                                margin-bottom: 2rem;
+                                border-bottom: 1px solid var(--border-color);
+                                padding-bottom: 1.5rem;
+                            }
+
+                            .algo-title {
+                                font-size: 2.5rem;
+                                margin-bottom: 0.5rem;
+                                color: var(--primary-color);
+                            }
+
+                            .algo-meta {
+                                display: flex;
+                                gap: 1rem;
+                                align-items: center;
+                                margin-bottom: 1rem;
+                            }
+
+                            .tabs {
+                                display: flex;
+                                gap: 1rem;
+                                border-bottom: 1px solid var(--border-color);
+                                margin-bottom: 2rem;
+                            }
+
+                            .tab-btn {
+                                background: none;
+                                border: none;
+                                padding: 1rem 1.5rem;
+                                font-size: 1rem;
+                                font-weight: 500;
+                                color: var(--text-color);
+                                cursor: pointer;
+                                border-bottom: 2px solid transparent;
+                                transition: all 0.3s;
+                            }
+
+                            .tab-btn:hover {
+                                color: var(--primary-color);
+                                background: rgba(79, 70, 229, 0.05);
+                            }
+
+                            .tab-btn.active {
+                                color: var(--primary-color);
+                                border-bottom-color: var(--primary-color);
+                            }
+
+                            .tab-content {
+                                display: none;
+                                animation: fadeIn 0.3s ease;
+                            }
+
+                            .tab-content.active {
+                                display: block;
+                            }
+
+                            .related-list {
+                                list-style: none;
+                                padding: 0;
+                            }
+
+                            .related-list li {
+                                margin-bottom: 0.5rem;
+                            }
+
+                            .related-list a {
+                                display: block;
+                                padding: 0.8rem;
+                                border-radius: 8px;
+                                color: var(--text-color);
+                                text-decoration: none;
+                                transition: all 0.2s;
+                            }
+
+                            .related-list a:hover,
+                            .related-list a.active {
+                                background: rgba(79, 70, 229, 0.1);
+                                color: var(--primary-color);
+                            }
+
+                            .code-block {
+                                background: #1e1e1e;
+                                color: #d4d4d4;
+                                padding: 1.5rem;
+                                border-radius: 8px;
+                                font-family: 'Fira Code', monospace;
+                                overflow-x: auto;
+                                margin: 1rem 0;
+                            }
+
+                            @keyframes fadeIn {
+                                from {
+                                    opacity: 0;
+                                    transform: translateY(10px);
+                                }
+
+                                to {
+                                    opacity: 1;
+                                    transform: translateY(0);
+                                }
+                            }
+                        </style>
+                    </head>
+
+                    <body>
+                        <nav class="navbar">
+                            <div class="logo">ML Platform</div>
+                            <ul class="nav-links">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="algorithms.html" class="active">Algorithms</a></li>
+                                <li><a href="playground.html">Playground</a></li>
+                                <li><a href="projects.html">Projects</a></li>
+                                <li><a href="about.html">About</a></li>
+                            </ul>
+                            <div class="nav-actions">
+                                <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+                                <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+                            </div>
+                        </nav>
+
+                        <div class="learn-container">
+                            <!-- Sidebar: Related Algorithms -->
+                            <aside class="learn-sidebar">
+                                <h3><i class="fas fa-layer-group"></i> In this Category</h3>
+                                <p id="category-name" class="text-muted"
+                                    style="margin-bottom: 1rem; font-size: 0.9rem;">Loading...</p>
+                                <ul class="related-list" id="related-algos">
+                                    <!-- Populated by JS -->
+                                </ul>
+                                <div style="margin-top: 2rem;">
+                                    <a href="algorithms.html" class="btn btn-outline full-width"><i
+                                            class="fas fa-arrow-left"></i> Back to
+                                        Catalog</a>
+                                </div>
+                            </aside>
+
+                            <!-- Main Content -->
+                            <main class="learn-content">
+                                <div id="algo-content">
+                                    <!-- Header -->
+                                    <div class="algo-header">
+                                        <h1 class="algo-title" id="algo-title">Loading...</h1>
+                                        <div class="algo-meta">
+                                            <span class="badge" id="algo-difficulty">Difficulty</span>
+                                            <span class="category-tag" id="algo-type">Type</span>
+                                        </div>
+                                        <p id="algo-desc" style="font-size: 1.1rem; line-height: 1.6;">Description
+                                            loading...</p>
+                                        <div style="margin-top: 1.5rem;">
+                                            <a href="#" id="playground-link" class="btn btn-primary"><i
+                                                    class="fas fa-play"></i> Try in
+                                                Playground</a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tabs -->
+                                    <div class="tabs">
+                                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                                        <button class="tab-btn" data-tab="theory">Theory & Math</button>
+                                        <button class="tab-btn" data-tab="implementation">Implementation</button>
+                                        <button class="tab-btn" data-tab="use-cases">Use Cases</button>
+                                    </div>
+
+                                    <!-- Tab Contents -->
+                                    <div id="overview" class="tab-content active">
+                                        <h2>How it Works</h2>
+                                        <div id="overview-text">
+                                            <p>Click the button below to generate a simple explanation using AI.</p>
+                                        </div>
+                                        <button id="ai-explain-btn" class="btn btn-sm btn-secondary"
+                                            style="margin-top: 1rem;">
+                                            <i class="fas fa-robot"></i> Explain with AI
+                                        </button>
+                                    </div>
+
+                                    <div id="theory" class="tab-content">
+                                        <h2>Mathematical Foundation</h2>
+                                        <p>Mathematical details will be displayed here.</p>
+                                    </div>
+
+                                    <div id="implementation" class="tab-content">
+                                        <h2>Python Implementation (Scikit-Learn)</h2>
+                                        <div class="code-block">
+                                            from sklearn.linear_model import LinearRegression
+
+                                            # Initialize
+                                            model = LinearRegression()
+
+                                            # Train
+                                            model.fit(X_train, y_train)
+
+                                            # Predict
+                                            predictions = model.predict(X_test)
+                                        </div>
+                                    </div>
+
+                                    <div id="use-cases" class="tab-content">
+                                        <h2>Real-World Applications</h2>
+                                        <ul>
+                                            <li>Application 1</li>
+                                            <li>Application 2</li>
+                                            <li>Application 3</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+
+                        <script src="js/algorithms_data.js"></script>
+                        <script src="js/main.js"></script>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', () => {
+                                const params = new URLSearchParams(window.location.search);
+                                const algoId = params.get('id');
+
+                                if (!algoId || !window.algorithmsData) {
+                                    document.getElementById('algo-content').innerHTML = '<h2>Algorithm not found</h2><p>Please return to the <a href="algorithms.html">catalog</a>.</p>';
+                                    return;
+                                }
+
+                                const algo = window.algorithmsData.find(a => a.id === algoId);
+
+                                if (!algo) {
+                                    document.getElementById('algo-content').innerHTML = '<h2>Algorithm not found</h2><p>Invalid algorithm ID.</p>';
+                                    return;
+                                }
+
+                                // Populate Header
+                                document.title = `Learn ${algo.name} - ML Platform`;
+                                document.getElementById('algo-title').textContent = algo.name;
+                                document.getElementById('algo-desc').textContent = algo.description;
+
+                                const diffBadge = document.getElementById('algo-difficulty');
+                                diffBadge.textContent = algo.difficulty;
+                                diffBadge.className = `badge ${algo.difficulty.toLowerCase().replace(' ', '-')}`;
+
+                                document.getElementById('algo-type').textContent = algo.type;
+                                document.getElementById('playground-link').href = `playground.html?algo=${algo.id}`;
+
+                                // Populate Sidebar (Related Algorithms)
+                                document.getElementById('category-name').textContent = algo.category;
+                                const relatedList = document.getElementById('related-algos');
+                                const related = window.algorithmsData.filter(a => a.category === algo.category);
+
+                                related.forEach(rel => {
+                                    const li = document.createElement('li');
+                                    const a = document.createElement('a');
+                                    a.href = `learn.html?id=${rel.id}`;
+                                    a.textContent = rel.name;
+                                    if (rel.id === algo.id) a.classList.add('active');
+                                    li.appendChild(a);
+                                    relatedList.appendChild(li);
+                                });
+
+                                // Tab Switching Logic
+                                const tabBtns = document.querySelectorAll('.tab-btn');
+                                const tabContents = document.querySelectorAll('.tab-content');
+
+                                tabBtns.forEach(btn => {
+                                    btn.addEventListener('click', () => {
+                                        // Remove active class from all
+                                        tabBtns.forEach(b => b.classList.remove('active'));
+                                        tabContents.forEach(c => c.classList.remove('active'));
+
+                                        // Add active class to clicked
+                                        btn.classList.add('active');
+                                        document.getElementById(btn.dataset.tab).classList.add('active');
+                                    });
+                                });
+
+                                // AI Explanation Logic
+                                const explainBtn = document.getElementById('ai-explain-btn');
+                                explainBtn.addEventListener('click', async () => {
+                                    const textContainer = document.getElementById('overview-text');
+
+                                    explainBtn.disabled = true;
+                                    explainBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+                                    const prompt = `Explain the machine learning algorithm "${algo.name}" (${algo.type}) simply for a beginner. Include how it works and a simple analogy. Keep it under 200 words.`;
+
+                                    // Use the global askGemini function from main.js
+                                    if (window.askGemini) {
+                                        const explanation = await window.askGemini(prompt);
+                                        // Simple formatting: replace newlines with <br> and bold text
+                                        const formatted = explanation
+                                            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                                            .replace(/\n/g, '<br>');
+                                        textContainer.innerHTML = `<p>${formatted}</p>`;
+                                        explainBtn.innerHTML = '<i class="fas fa-check"></i> Explained';
+                                    } else {
+                                        textContainer.innerHTML = '<p class="text-danger">AI Service not available.</p>';
+                                        explainBtn.disabled = false;
+                                        explainBtn.innerHTML = '<i class="fas fa-robot"></i> Try Again';
+                                    }
+                                });
+                            });
+                        </script>
+                    </body>
+
+</html>
+```

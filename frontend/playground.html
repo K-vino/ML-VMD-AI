@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Playground - ML VMD AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-brain"></i> ML VMD AI
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="algorithms.html">Algorithms</a></li>
+            <li><a href="playground.html" class="active">Playground</a></li>
+            <li><a href="upload.html">Datasets</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chatbot.html">AI Chat</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <!-- Playground Container -->
+    <div class="playground-layout">
+        <!-- Left Panel: Configuration -->
+        <aside class="config-sidebar">
+            <h2><i class="fas fa-cogs"></i> Configuration</h2>
+
+            <div class="config-group">
+                <label>1. Choose Algorithm</label>
+                <select id="algo-select">
+                    <option value="">Select an algorithm...</option>
+                </select>
+            </div>
+
+            <div class="config-group">
+                <label>2. Select Dataset</label>
+                <select id="dataset-select">
+                    <option value="iris">Iris (Classification)</option>
+                    <option value="wine">Wine (Classification)</option>
+                    <option value="cancer">Breast Cancer (Classification)</option>
+                    <option value="diabetes">Diabetes (Regression)</option>
+                    <option value="housing">California Housing (Regression)</option>
+                </select>
+            </div>
+
+            <div class="config-group">
+                <label>3. Hyperparameters</label>
+                <div id="hyperparams-form">
+                    <p class="text-muted">Select an algorithm first.</p>
+                </div>
+            </div>
+
+            <button id="train-btn" class="btn btn-primary full-width">Train Model</button>
+        </aside>
+
+        <!-- Middle Panel: Results -->
+        <main class="results-area">
+            <div class="results-header">
+                <h2>Model Performance</h2>
+                <button id="explain-results-btn" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-robot"></i> AI Analysis
+                </button>
+            </div>
+
+            <div id="results-placeholder" class="placeholder-content">
+                <i class="fas fa-chart-line"></i>
+                <p>Configure and train a model to see results here.</p>
+            </div>
+
+            <div id="results-content" class="hidden">
+                <div class="metrics-grid" id="metrics-grid">
+                    <!-- Metrics injected here -->
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Visualization</h3>
+                        <div id="main-plot"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Confusion Matrix / Residuals</h3>
+                        <div id="secondary-plot"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2><i class="fas fa-robot"></i> AI Analysis</h2>
+            <div id="ai-response-text"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="owner-footer">
+        <div class="footer-content">
+            <div class="owner-info">
+                <h3>VINO K</h3>
+                <p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+            </div>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> vk5571859@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 63744 51778</p>
+                <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu, India</p>
+            </div>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/vino-k" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/K-vino" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://kvino.netlify.app" target="_blank"><i class="fas fa-globe"></i> Portfolio</a>
+                <a href="https://youtube.com/@Infotechvmd" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ML VMD AI. All rights reserved. Created by VINO K</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/algorithms_data.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="js/playground.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML VMD AI - Learn Machine Learning Interactively</title>
+    <meta name="description"
+        content="Explore 150+ ML Algorithms with Visual Labs, AI Explanations, and Real-Time Training">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Additional Home Page Specific Styles */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem 5%;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 30%;
+            animation-delay: 10s;
+        }
+
+        .shape-4 {
+            width: 250px;
+            height: 250px;
+            top: 30%;
+            right: 25%;
+            animation-delay: 15s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-30px) rotate(90deg);
+            }
+
+            50% {
+                transform: translateY(-60px) rotate(180deg);
+            }
+
+            75% {
+                transform: translateY(-30px) rotate(270deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            max-width: 1200px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .hero-btn {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 5%;
+            background: var(--bg-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .feature-description {
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Algorithms Preview */
+        .algorithms-preview {
+            padding: 6rem 5%;
+            background: var(--card-bg);
+        }
+
+        .algorithms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .algorithm-card {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .algorithm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .algorithm-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .algorithm-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .algorithm-type {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* AI Assistant Section */
+        .ai-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .ai-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .ai-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ai-input {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .ai-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .ai-btn {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .ai-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .ai-suggestions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .suggestion-chip {
+            padding: 0.6rem 1.2rem;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .ai-response {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            min-height: 150px;
+            display: none;
+        }
+
+        .ai-response.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        /* Projects Preview */
+        .projects-section {
+            padding: 6rem 5%;
+            background: var(--bg-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .project-description {
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInUp 1s ease;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 6rem 5%;
+            background: var(--card-bg);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .author-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            color: var(--text-color);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .ai-input-group {
+                flex-direction: column;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+                <div class="floating-shape shape-2"></div><div class="floating-shape shape-3"></div><div class="floating-shape shape-4"></div></div><div class="hero-content"><h1 class="hero-title">Learn Machine Learning<br>Interactively with ML VMD AI</h1><p class="hero-subtitle">Explore 150+ML Algorithms • Visual Labs • AI Explanations • Real-Time Training</p><div class="hero-buttons"><a href="algorithms.html" class="hero-btn hero-btn-primary"><i class="fas fa-rocket"></i>Start Learning </a><a href="playground.html" class="hero-btn hero-btn-secondary"><i class="fas fa-play"></i>Try Playground </a><a href="#ai-assistant" class="hero-btn hero-btn-secondary"><i class="fas fa-robot"></i>Ask AI </a></div></div></section>< !-- Stats Section --><section class="stats-section"><div class="stats-grid"><div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">ML Algorithms</div></div><div class="stat-item"><div class="stat-number">14</div><div class="stat-label">Categories</div></div><div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">Mini Projects</div></div><div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Free & Open</div></div></div></section>< !-- Features Section --><section class="features-section"><h2 class="section-title">Platform Features</h2><p class="section-subtitle">Everything you need to master machine learning</p><div class="features-grid"><div class="feature-card"><div class="feature-icon"><i class="fas fa-book-open"></i></div><h3 class="feature-title">LEARN</h3><p class="feature-description">Master theory,
+                intuition,
+                mathematics,
+                and real-world use cases for every algorithm. </p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-eye"></i></div><h3 class="feature-title">SEE</h3><p class="feature-description">Visualize decision boundaries,
+                clustering patterns,
+                and model behaviors in real-time. </p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-code"></i></div><h3 class="feature-title">PRACTICE</h3><p class="feature-description">Interactive ML playground with adjustable hyperparameters and instant feedback. </p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h3 class="feature-title">EXPERIENCE</h3><p class="feature-description">Upload your CSV,
+                compare models,
+                and generate AI-powered insights automatically. </p></div></div></section>< !-- Algorithms Preview --><section class="algorithms-preview"><h2 class="section-title">Explore 150+Algorithms</h2><p class="section-subtitle">From basics to advanced,
+                we've got you covered</p>
+ <div class="algorithms-grid"><div class="algorithm-card" onclick="window.location.href='learn.html?id=linear-regression'"><div class="algorithm-icon">📈</div><h3 class="algorithm-name">Linear Regression</h3><p class="algorithm-type">Regression</p><span class="badge beginner">Beginner</span></div><div class="algorithm-card" onclick="window.location.href='learn.html?id=logistic-regression'"><div class="algorithm-icon">📊</div><h3 class="algorithm-name">Logistic Regression</h3><p class="algorithm-type">Classification</p><span class="badge beginner">Beginner</span></div><div class="algorithm-card" onclick="window.location.href='learn.html?id=svm'"><div class="algorithm-icon">🎯</div><h3 class="algorithm-name">Support Vector Machine</h3><p class="algorithm-type">Classification</p><span class="badge intermediate">Intermediate</span></div><div class="algorithm-card" onclick="window.location.href='learn.html?id=random-forest'"><div class="algorithm-icon">🌲</div><h3 class="algorithm-name">Random Forest</h3><p class="algorithm-type">Ensemble</p><span class="badge intermediate">Intermediate</span></div><div class="algorithm-card" onclick="window.location.href='learn.html?id=kmeans'"><div class="algorithm-icon">🎨</div><h3 class="algorithm-name">K-Means Clustering</h3><p class="algorithm-type">Clustering</p><span class="badge beginner">Beginner</span></div><div class="algorithm-card" onclick="window.location.href='learn.html?id=pca'"><div class="algorithm-icon">📉</div><h3 class="algorithm-name">PCA</h3><p class="algorithm-type">Dimensionality Reduction</p><span class="badge intermediate">Intermediate</span></div></div><div style="text-align: center; margin-top: 3rem;"><a href="algorithms.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;"><i class="fas fa-th"></i>View All 150+Algorithms </a></div></section>< !-- AI Assistant Section --><section class="ai-section" id="ai-assistant"><h2 class="section-title" style="color: var(--text-color);">Ask ML VMD AI Anything</h2><p class="section-subtitle" style="color: var(--text-color);">Get instant AI-powered explanations for any ML concept</p><div class="ai-container"><div class="ai-suggestions"><div class="suggestion-chip" onclick="askSuggestion('Explain Random Forest simply')">💡 Explain Random Forest simply </div><div class="suggestion-chip" onclick="askSuggestion('When should I use SVM?')">🤔 When should I use SVM? </div><div class="suggestion-chip" onclick="askSuggestion('Best model for classification?')">🎯 Best model for classification? </div><div class="suggestion-chip" onclick="askSuggestion('What is overfitting?')">⚠️ What is overfitting? </div></div><div class="ai-input-group"><input type="text" id="ai-question" class="ai-input" placeholder="Ask any machine learning question..."
+                onkeypress="if(event.key === 'Enter') askAI()"><button class="ai-btn" id="ask-btn" onclick="askAI()"><i class="fas fa-paper-plane"></i>Ask Gemini AI </button></div><div class="typing-indicator" id="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div><span style="margin-left: 0.5rem; color: var(--text-color);">AI is thinking...</span></div><div class="ai-response" id="ai-response"><div id="ai-answer" style="color: var(--text-color); line-height: 1.8;"></div></div></div></section>< !-- Projects Preview --><section class="projects-section"><h2 class="section-title">Mini Projects</h2><p class="section-subtitle">Apply your knowledge to real-world problems</p><div class="projects-grid"><div class="project-card" onclick="window.location.href='playground.html?project=heart-disease'"><div class="project-image">❤️</div><div class="project-content"><h3 class="project-title">Heart Disease Prediction</h3><p class="project-description">Predict heart disease risk using patient data</p><span class="badge intermediate">Classification</span></div></div><div class="project-card" onclick="window.location.href='playground.html?project=spam-detection'"><div class="project-image">📧</div><div class="project-content"><h3 class="project-title">Spam Classifier</h3><p class="project-description">Detect spam emails using NLP techniques</p><span class="badge intermediate">NLP</span></div></div><div class="project-card" onclick="window.location.href='playground.html?project=house-price'"><div class="project-image">🏠</div><div class="project-content"><h3 class="project-title">House Price Prediction</h3><p class="project-description">Estimate house prices based on features</p><span class="badge beginner">Regression</span></div></div><div class="project-card" onclick="window.location.href='playground.html?project=customer-segmentation'"><div class="project-image">👥</div><div class="project-content"><h3 class="project-title">Customer Segmentation</h3><p class="project-description">Group customers by behavior patterns</p><span class="badge intermediate">Clustering</span></div></div><div class="project-card" onclick="window.location.href='playground.html?project=diabetes'"><div class="project-image">🩺</div><div class="project-content"><h3 class="project-title">Diabetes Prediction</h3><p class="project-description">Predict diabetes onset from medical data</p><span class="badge beginner">Classification</span></div></div><div class="project-card" onclick="window.location.href='playground.html?project=fake-news'"><div class="project-image">📰</div><div class="project-content"><h3 class="project-title">Fake News Detection</h3><p class="project-description">Identify fake news using text analysis</p><span class="badge advanced">NLP</span></div></div></div><div style="text-align: center; margin-top: 3rem;"><a href="projects.html" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;"><i class="fas fa-folder-open"></i>Explore All Projects </a></div></section>< !-- Testimonials --><section class="testimonials-section"><h2 class="section-title">What Learners Say</h2><p class="section-subtitle">Join thousands of satisfied learners</p><div class="testimonials-grid"><div class="testimonial-card"><p class="testimonial-text">"ML VMD AI made machine learning so much easier to understand. The visual explanations and
+ interactive playground are game-changers !"
+ </p><div class="testimonial-author"><div class="author-avatar">A</div><div class="author-info"><h4>Arun Kumar</h4><p>Data Science Student</p></div></div></div><div class="testimonial-card"><p class="testimonial-text">"The AI explanations are incredibly helpful. I can ask questions and get instant, clear answers.
+ This platform is a must for anyone learning ML !"
+ </p><div class="testimonial-author"><div class="author-avatar">P</div><div class="author-info"><h4>Priya Sharma</h4><p>ML Engineer</p></div></div></div><div class="testimonial-card"><p class="testimonial-text">"From theory to practice, everything is in one place. The mini-projects helped me build a strong
+ portfolio. Highly recommended !"
+ </p><div class="testimonial-author"><div class="author-avatar">R</div><div class="author-info"><h4>Rajesh Patel</h4><p>Software Developer</p></div></div></div></div></section>< !-- CTA Section --><section class="cta-section"><h2 class="cta-title">Ready to Master Machine Learning?</h2><p class="cta-subtitle">Start your journey today with 150+algorithms and AI-powered learning</p><div class="hero-buttons"><a href="algorithms.html" class="hero-btn hero-btn-primary"><i class="fas fa-graduation-cap"></i>Start Learning Now </a><a href="dashboard.html" class="hero-btn hero-btn-secondary"><i class="fas fa-chart-bar"></i>View Dashboard </a></div></section>< !-- Footer --><footer class="owner-footer"><div class="footer-content"><div class="owner-info"><h3>VINO K</h3><p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p><p>Passionate about building scalable AI solutions and cloud architectures.</p></div><div class="contact-details"><p><i class="fas fa-envelope"></i>vk5571859@gmail.com</p><p><i class="fas fa-phone"></i>+91 63744 51778</p><p><i class="fas fa-map-marker-alt"></i>Salem, Tamil Nadu, India</p></div><div class="social-links"><a href="https://linkedin.com/in/vino-k" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a><a href="https://github.com/K-vino" target="_blank"><i class="fab fa-github"></i>GitHub</a><a href="https://kvino.netlify.app" target="_blank"><i class="fas fa-globe"></i>Portfolio</a><a href="https://youtube.com/@Infotechvmd" target="_blank"><i class="fab fa-youtube"></i>YouTube</a><a href="https://unstop.com/u/vinok2769" target="_blank"><i class="fas fa-trophy"></i>Unstop</a></div></div><div class="footer-bottom"><p>&copy;
+                2025 ML VMD AI. All rights reserved. Created by VINO K</p></div></footer>< !-- Scripts --><script src="js/main.js"></script><script src="js/gemini.js"></script><script> // AI Assistant Functionality
+
+                async function askAI() {
+                    const question=document.getElementById('ai-question').value.trim();
+
+                    if ( !question) {
+                        alert('Please enter a question!');
+                        return;
+                    }
+
+                    const askBtn=document.getElementById('ask-btn');
+                    const typingIndicator=document.getElementById('typing-indicator');
+                    const responseDiv=document.getElementById('ai-response');
+                    const answerDiv=document.getElementById('ai-answer');
+
+                    // Show loading state
+                    askBtn.disabled=true;
+                    askBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Asking...';
+                    typingIndicator.classList.add('active');
+                    responseDiv.classList.remove('active');
+
+                    try {
+                        // Use the global askGemini function from gemini.js
+                        const answer=await window.askGemini(question);
+
+                        // Format the response
+                        const formatted=answer .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') .replace(/\n/g, '<br>');
+
+                        answerDiv.innerHTML=formatted;
+                        responseDiv.classList.add('active');
+                    }
+
+                    catch (error) {
+                        console.error('Error:', error);
+                        answerDiv.innerHTML='<p style="color: #e74c3c;">Sorry, I encountered an error. Please try again or check your API key.</p>';
+                        responseDiv.classList.add('active');
+                    }
+
+                    finally {
+                        // Reset button state
+                        askBtn.disabled=false;
+                        askBtn.innerHTML='<i class="fas fa-paper-plane"></i> Ask Gemini AI';
+                        typingIndicator.classList.remove('active');
+                    }
+                }
+
+                function askSuggestion(question) {
+                    document.getElementById('ai-question').value=question;
+                    askAI();
+                }
+
+                // Smooth scroll for anchor links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor=> {
+                        anchor.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                const target=document.querySelector(this.getAttribute('href'));
+
+                                if (target) {
+                                    target.scrollIntoView({
+                                        behavior: 'smooth',
+                                        block: 'start'
+                                    });
+                            }
+                        });
+                });
+
+            // Intersection Observer for animations
+            const observerOptions= {
+                threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+            }
+
+            ;
+
+            const observer=new IntersectionObserver((entries)=> {
+                    entries.forEach(entry=> {
+                            if (entry.isIntersecting) {
+                                entry.target.style.opacity='1';
+                                entry.target.style.transform='translateY(0)';
+                            }
+                        });
+                }
+
+                , observerOptions);
+
+            // Observe all cards
+            document.querySelectorAll('.feature-card, .algorithm-card, .project-card, .testimonial-card').forEach(card=> {
+                    card.style.opacity='0';
+                    card.style.transform='translateY(30px)';
+                    card.style.transition='all 0.6s ease';
+                    observer.observe(card);
+                });
+            </script></body></html>

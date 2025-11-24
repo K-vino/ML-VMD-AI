@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ML VMD AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-container {
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .progress-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar-container {
+            background: var(--bg-color);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .badge-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s;
+        }
+
+        .badge-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-item.locked {
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .recent-activity {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-recommendations {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .recommendation-item {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ML VMD AI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="algorithms.html">Algorithms</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quizzes</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1>Your Learning Dashboard</h1>
+        <p style="opacity: 0.7; margin-bottom: 2rem;">Track your progress and achievements</p>
+
+        <!-- Stats Grid -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="stat-value" id="completed-count">0</div>
+                <div class="stat-label">Algorithms Completed</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-value" id="xp-points">0</div>
+                <div class="stat-label">XP Points</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-value" id="badges-earned">0</div>
+                <div class="stat-label">Badges Earned</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-fire"></i>
+                <div class="stat-value" id="streak-days">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="progress-section">
+            <h2><i class="fas fa-chart-line"></i> Overall Progress</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="overall-progress" style="width: 0%">0%</div>
+            </div>
+            <p style="opacity: 0.7; margin-top: 0.5rem;">You've completed <span id="progress-text">0 out of 150+</span>
+                algorithms</p>
+        </div>
+
+        <!-- AI Recommendations -->
+        <div class="ai-recommendations">
+            <h2><i class="fas fa-robot"></i> AI-Powered Learning Path</h2>
+            <p style="margin-bottom: 1rem;">Personalized recommendations based on your progress:</p>
+            <div id="ai-recommendations-list">
+                <div class="recommendation-item">
+                    <strong>🎯 Next Step:</strong> <span id="next-recommendation">Loading...</span>
+                </div>
+            </div>
+            <button class="btn btn-sm btn-primary" id="refresh-recommendations">
+                <i class="fas fa-sync"></i> Refresh Recommendations
+            </button>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-container">
+            <h2><i class="fas fa-chart-bar"></i> Learning Analytics</h2>
+            <canvas id="progressChart" height="80"></canvas>
+        </div>
+
+        <!-- Badges -->
+        <div class="progress-section">
+            <h2><i class="fas fa-award"></i> Achievements & Badges</h2>
+            <div class="badges-grid" id="badges-container">
+                <!-- Badges will be injected here -->
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h2><i class="fas fa-history"></i> Recent Activity</h2>
+            <div id="activity-list">
+                <p class="text-muted">No recent activity</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="owner-footer">
+        <div class="footer-content">
+            <div class="owner-info">
+                <h3>VINO K</h3>
+                <p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+                <p>Passionate about building scalable AI solutions and cloud architectures.</p>
+            </div>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> vk5571859@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 63744 51778</p>
+                <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu, India</p>
+            </div>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/vino-k" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/K-vino" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://kvino.netlify.app" target="_blank"><i class="fas fa-globe"></i> Portfolio</a>
+                <a href="https://youtube.com/@Infotechvmd" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                <a href="https://unstop.com/u/vinok2769" target="_blank"><i class="fas fa-trophy"></i> Unstop</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ML VMD AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/gemini.js"></script>
+    <script>
+        // Dashboard Logic
+        const badges = [
+            { id: 'first-step', name: 'First Step', icon: '🎯', description: 'Complete your first algorithm', unlocked: true },
+            { id: 'explorer', name: 'Explorer', icon: '🗺️', description: 'Try 10 different algorithms', unlocked: false },
+            { id: 'master', name: 'Master', icon: '🏆', description: 'Complete 50 algorithms', unlocked: false },
+            { id: 'quiz-ace', name: 'Quiz Ace', icon: '📝', description: 'Score 100% on 5 quizzes', unlocked: false },
+            { id: 'project-pro', name: 'Project Pro', icon: '💼', description: 'Complete all mini-projects', unlocked: false },
+            { id: 'ai-enthusiast', name: 'AI Enthusiast', icon: '🤖', description: 'Use AI assistant 20 times', unlocked: false }
+        ];
+
+        function loadDashboardData() {
+            // Load from localStorage or use defaults
+            const completed = JSON.parse(localStorage.getItem('completedAlgorithms') || '[]');
+            const xp = parseInt(localStorage.getItem('xpPoints') || '0');
+            const streak = parseInt(localStorage.getItem('streakDays') || '0');
+
+            document.getElementById('completed-count').textContent = completed.length;
+            document.getElementById('xp-points').textContent = xp;
+            document.getElementById('streak-days').textContent = streak;
+
+            // Calculate progress
+            const totalAlgorithms = 150;
+            const progress = Math.round((completed.length / totalAlgorithms) * 100);
+            document.getElementById('overall-progress').style.width = progress + '%';
+            document.getElementById('overall-progress').textContent = progress + '%';
+            document.getElementById('progress-text').textContent = `${completed.length} out of ${totalAlgorithms}+`;
+
+            // Badges
+            const unlockedBadges = badges.filter(b => b.unlocked).length;
+            document.getElementById('badges-earned').textContent = unlockedBadges;
+
+            renderBadges();
+            renderChart(completed);
+            loadRecentActivity();
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badges-container');
+            container.innerHTML = badges.map(badge => `
+                <div class="badge-item ${badge.unlocked ? '' : 'locked'}">
+                    <div class="badge-icon">${badge.icon}</div>
+                    <strong>${badge.name}</strong>
+                    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.5rem;">${badge.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderChart(completed) {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Algorithms Completed',
+                        data: [2, 5, 8, completed.length],
+                        borderColor: 'rgb(79, 70, 229)',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: true }
+                    }
+                }
+            });
+        }
+
+        function loadRecentActivity() {
+            const activity = JSON.parse(localStorage.getItem('recentActivity') || '[]');
+            const container = document.getElementById('activity-list');
+
+            if (activity.length === 0) {
+                container.innerHTML = '<p class="text-muted">No recent activity</p>';
+                return;
+            }
+
+            container.innerHTML = activity.slice(0, 5).map(item => `
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="${item.icon}"></i></div>
+                    <div>
+                        <strong>${item.title}</strong>
+                        <p style="font-size: 0.85rem; opacity: 0.7;">${item.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function generateAIRecommendations() {
+            const completed = JSON.parse(localStorage.getItem('completedAlgorithms') || '[]');
+            const prompt = `Based on a user who has completed ${completed.length} machine learning algorithms, suggest the next 3 algorithms they should learn and why. Keep it brief and motivating.`;
+
+            document.getElementById('next-recommendation').textContent = 'Generating personalized recommendations...';
+
+            if (window.askGemini) {
+                const recommendation = await window.askGemini(prompt);
+                document.getElementById('next-recommendation').textContent = recommendation;
+            } else {
+                document.getElementById('next-recommendation').textContent = 'Continue with Linear Regression to build a strong foundation!';
+            }
+        }
+
+        document.getElementById('refresh-recommendations').addEventListener('click', generateAIRecommendations);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboardData();
+            generateAIRecommendations();
+        });
+    </script>
+</body>
+
+</html>

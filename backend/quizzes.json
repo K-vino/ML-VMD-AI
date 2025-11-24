@@ -1,0 +1,60 @@
+[
+    {
+        "algorithm_id": "linear-regression",
+        "questions": [
+            {
+                "id": 1,
+                "question": "What is the main goal of Linear Regression?",
+                "options": [
+                    "To classify data into groups",
+                    "To predict a continuous value",
+                    "To find clusters in data",
+                    "To reduce dimensionality"
+                ],
+                "answer": 1,
+                "explanation": "Linear Regression is a supervised learning algorithm used for predicting a continuous dependent variable."
+            },
+            {
+                "id": 2,
+                "question": "Which metric is commonly used to evaluate Linear Regression?",
+                "options": [
+                    "Accuracy",
+                    "F1 Score",
+                    "Mean Squared Error (MSE)",
+                    "Confusion Matrix"
+                ],
+                "answer": 2,
+                "explanation": "MSE measures the average squared difference between the estimated values and the actual value."
+            }
+        ]
+    },
+    {
+        "algorithm_id": "knn",
+        "questions": [
+            {
+                "id": 1,
+                "question": "What does 'K' stand for in K-Nearest Neighbors?",
+                "options": [
+                    "The number of classes",
+                    "The number of neighbors to consider",
+                    "The number of features",
+                    "The kernel function"
+                ],
+                "answer": 1,
+                "explanation": "K represents the number of nearest neighbors to look at when voting for the class."
+            },
+            {
+                "id": 2,
+                "question": "Is KNN a parametric or non-parametric algorithm?",
+                "options": [
+                    "Parametric",
+                    "Non-parametric",
+                    "Both",
+                    "Neither"
+                ],
+                "answer": 1,
+                "explanation": "KNN is non-parametric because it doesn't make any assumptions about the underlying data distribution."
+            }
+        ]
+    }
+]

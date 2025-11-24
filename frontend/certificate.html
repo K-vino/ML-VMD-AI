@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate - ML VMD AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        .certificate-container {
+            padding: 2rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="50" fill="rgba(255,255,255,0.1)"/><circle cx="1100" cy="500" r="80" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .certificate-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .certificate-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .certificate-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .recipient-name {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .certificate-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 2rem 0;
+            opacity: 0.95;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .signature-block {
+            text-align: center;
+        }
+
+        .signature-line {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 1rem auto;
+        }
+
+        .certificate-id {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .achievements-list {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ML VMD AI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="certificate.html" class="active">Certificate</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="certificate-container">
+        <h1><i class="fas fa-certificate"></i> Your Achievement Certificate</h1>
+        <p style="opacity: 0.7; margin-bottom: 2rem;">Download and share your accomplishments</p>
+
+        <!-- Certificate -->
+        <div class="certificate" id="certificate">
+            <div class="certificate-content">
+                <div class="certificate-logo">🎓</div>
+                <h1 class="certificate-title">Certificate of Completion</h1>
+                <p class="certificate-subtitle">Machine Learning Foundations</p>
+
+                <p style="font-size: 1.2rem; opacity: 0.9;">This certifies that</p>
+                <h2 class="recipient-name" id="recipient-name">VINO K</h2>
+
+                <p class="certificate-text">
+                    has successfully completed the comprehensive Machine Learning course,
+                    demonstrating proficiency in <strong id="completed-count">0</strong> algorithms
+                    and earning <strong id="xp-count">0</strong> XP points through
+                    dedicated learning and practice.
+                </p>
+
+                <div class="certificate-footer">
+                    <div class="signature-block">
+                        <div class="signature-line"></div>
+                        <p><strong>VINO K</strong></p>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Course Creator</p>
+                    </div>
+                    <div class="signature-block">
+                        <div class="signature-line"></div>
+                        <p><strong id="date-issued">January 2025</strong></p>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Date Issued</p>
+                    </div>
+                </div>
+
+                <p class="certificate-id">Certificate ID: <span id="cert-id">ML-VMD-2025-001</span></p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="download-pdf">
+                <i class="fas fa-download"></i> Download PDF
+            </button>
+            <button class="btn btn-secondary" id="download-image">
+                <i class="fas fa-image"></i> Download as Image
+            </button>
+            <button class="btn btn-outline" id="share-linkedin">
+                <i class="fab fa-linkedin"></i> Share on LinkedIn
+            </button>
+        </div>
+
+        <!-- Achievements List -->
+        <div class="achievements-list">
+            <h2><i class="fas fa-trophy"></i> Your Achievements</h2>
+            <div id="achievements-container">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="owner-footer">
+        <div class="footer-content">
+            <div class="owner-info">
+                <h3>VINO K</h3>
+                <p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ML VMD AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load user data
+        function loadCertificateData() {
+            const userName = localStorage.getItem('userName') || 'VINO K';
+            const completed = JSON.parse(localStorage.getItem('completedAlgorithms') || '[]');
+            const xp = localStorage.getItem('xpPoints') || '0';
+
+            document.getElementById('recipient-name').textContent = userName.toUpperCase();
+            document.getElementById('completed-count').textContent = completed.length;
+            document.getElementById('xp-count').textContent = xp;
+
+            // Generate certificate ID
+            const certId = `ML-VMD-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`;
+            document.getElementById('cert-id').textContent = certId;
+
+            // Set date
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const now = new Date();
+            document.getElementById('date-issued').textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+
+            // Load achievements
+            loadAchievements(completed);
+        }
+
+        function loadAchievements(completed) {
+            const achievements = [
+                { icon: '🎯', title: 'First Algorithm Completed', desc: 'Started your ML journey' },
+                { icon: '📚', title: `${completed.length} Algorithms Mastered`, desc: 'Continuous learning' },
+                { icon: '🏆', title: 'Quiz Champion', desc: 'Excellent test scores' },
+                { icon: '💼', title: 'Project Completion', desc: 'Applied ML to real problems' }
+            ];
+
+            const container = document.getElementById('achievements-container');
+            container.innerHTML = achievements.map(ach => `
+                <div class="achievement-item">
+                    <div class="achievement-icon">${ach.icon}</div>
+                    <div>
+                        <strong>${ach.title}</strong>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">${ach.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Download as PDF
+        document.getElementById('download-pdf').addEventListener('click', async () => {
+            const { jsPDF } = window.jspdf;
+            const certificate = document.getElementById('certificate');
+
+            const canvas = await html2canvas(certificate, {
+                scale: 2,
+                backgroundColor: null
+            });
+
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF('landscape', 'mm', 'a4');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save('ML-VMD-Certificate.pdf');
+        });
+
+        // Download as Image
+        document.getElementById('download-image').addEventListener('click', async () => {
+            const certificate = document.getElementById('certificate');
+            const canvas = await html2canvas(certificate, { scale: 2 });
+
+            const link = document.createElement('a');
+            link.download = 'ML-VMD-Certificate.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+
+        // Share on LinkedIn
+        document.getElementById('share-linkedin').addEventListener('click', () => {
+            const text = encodeURIComponent('I just completed the Machine Learning Foundations course on ML VMD AI! 🎓');
+            const url = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href);
+            window.open(url, '_blank');
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadCertificateData);
+    </script>
+</body>
+
+</html>

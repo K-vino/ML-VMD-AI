@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ML Learning Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ML Platform</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="algorithms.html">Algorithms</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon active"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-info">
+                <h1>Welcome, Learner!</h1>
+                <p>Track your progress and achievements.</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Algorithms Mastered</h3>
+                <p class="stat-value" id="algo-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Quizzes Passed</h3>
+                <p class="stat-value" id="quiz-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Score</h3>
+                <p class="stat-value" id="total-score">0</p>
+            </div>
+        </div>
+
+        <div class="certificate-section hidden" id="certificate-section">
+            <h2>Congratulations!</h2>
+            <p>You have completed enough quizzes to earn a certificate.</p>
+            <button id="download-cert-btn" class="btn btn-primary">
+                <i class="fas fa-certificate"></i> Download Certificate
+            </button>
+        </div>
+
+        <div class="progress-section">
+            <h2>Your Learning Journey</h2>
+            <div id="progress-list" class="progress-list">
+                <!-- Injected by JS -->
+                <p class="text-muted">No activity yet. Start a quiz!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressList = document.getElementById('progress-list');
+            const algoCount = document.getElementById('algo-count');
+            const quizCount = document.getElementById('quiz-count');
+            const totalScoreEl = document.getElementById('total-score');
+            const certSection = document.getElementById('certificate-section');
+            const downloadCertBtn = document.getElementById('download-cert-btn');
+
+            const progress = JSON.parse(localStorage.getItem('ml_progress') || '{}');
+
+            const algos = Object.keys(progress);
+            algoCount.textContent = algos.length;
+            quizCount.textContent = algos.length;
+
+            let totalScore = 0;
+
+            if (algos.length > 0) {
+                progressList.innerHTML = '';
+                algos.forEach(algo => {
+                    const p = progress[algo];
+                    totalScore += p.score;
+
+                    const item = document.createElement('div');
+                    item.className = 'progress-item';
+                    item.innerHTML = `
+                        <h3>${algo}</h3>
+                        <p>Score: ${p.score}%</p>
+                        <p>Date: ${new Date(p.date).toLocaleDateString()}</p>
+                    `;
+                    progressList.appendChild(item);
+                });
+            }
+
+            totalScoreEl.textContent = totalScore;
+
+            // Show certificate section if user has completed enough quizzes
+            if (algos.length >= 3) {
+                certSection.classList.remove('hidden');
+            }
+
+            // Certificate download functionality
+            if (downloadCertBtn) {
+                downloadCertBtn.addEventListener('click', () => {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+
+                    doc.setFontSize(24);
+                    doc.text("Certificate of Completion", 105, 50, { align: "center" });
+                    doc.setFontSize(16);
+                    doc.text("This certifies that", 105, 80, { align: "center" });
+                    doc.setFontSize(20);
+                    doc.text("Learner", 105, 100, { align: "center" });
+                    doc.setFontSize(16);
+                    doc.text("has successfully completed", 105, 120, { align: "center" });
+                    doc.text(`${algos.length} Machine Learning Algorithms`, 105, 140, { align: "center" });
+                    doc.setFontSize(12);
+                    doc.text("ML Learning Platform", 105, 180, { align: "center" });
+                    doc.text(new Date().toLocaleDateString(), 105, 190, { align: "center" });
+
+                    doc.save("ML_Certificate.pdf");
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms - ML VMD AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-brain"></i> ML VMD AI
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="algorithms.html" class="active">Algorithms</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="upload.html">Datasets</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chatbot.html">AI Chat</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="algorithms-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">150+ Machine Learning Algorithms</h1>
+            <p class="page-subtitle">Explore, Learn, and Master Every Algorithm</p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" class="search-input" placeholder="Search algorithms by name..."
+                    oninput="filterAlgorithms()">
+            </div>
+
+            <div class="category-filters" id="category-filters">
+                <button class="filter-btn active" data-category="all" onclick="filterByCategory('all')">
+                    All Algorithms
+                </button>
+                <button class="filter-btn" data-category="Linear & Statistical Models"
+                    onclick="filterByCategory('Linear & Statistical Models')">
+                    Linear Models
+                </button>
+                <button class="filter-btn" data-category="Decision Trees & Ensembles"
+                    onclick="filterByCategory('Decision Trees & Ensembles')">
+                    Tree & Ensemble
+                </button>
+                <button class="filter-btn" data-category="Support Vector Machines"
+                    onclick="filterByCategory('Support Vector Machines')">
+                    SVM
+                </button>
+                <button class="filter-btn" data-category="Clustering" onclick="filterByCategory('Clustering')">
+                    Clustering
+                </button>
+                <button class="filter-btn" data-category="Neural Networks & Deep Learning"
+                    onclick="filterByCategory('Neural Networks & Deep Learning')">
+                    Deep Learning
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Info -->
+        <div class="results-info">
+            <span id="results-count">Loading algorithms...</span>
+        </div>
+
+        <!-- Algorithms Grid -->
+        <div class="algorithms-grid" id="algorithms-grid">
+            <!-- Algorithms will be loaded here dynamically -->
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="no-results" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No algorithms found</h3>
+            <p>Try adjusting your search or filters</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="owner-footer">
+        <div class="footer-content">
+            <div class="owner-info">
+                <h3>VINO K</h3>
+                <p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+            </div>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> vk5571859@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 63744 51778</p>
+                <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu, India</p>
+            </div>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/vino-k" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/K-vino" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://kvino.netlify.app" target="_blank"><i class="fas fa-globe"></i> Portfolio</a>
+                <a href="https://youtube.com/@Infotechvmd" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ML VMD AI. All rights reserved. Created by VINO K</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/algorithms_data.js"></script>
+    <script src="js/gemini.js"></script>
+    <script>
+        // Global variables
+        let allAlgorithms = [];
+        let currentCategory = 'all';
+
+        // Load algorithms on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAlgorithms();
+        });
+
+        // Load algorithms from data file
+        function loadAlgorithms() {
+            if (window.algorithmsData) {
+                allAlgorithms = window.algorithmsData;
+                renderAlgorithms(allAlgorithms);
+                updateResultsCount(allAlgorithms.length);
+            } else {
+                console.error('Algorithms data not loaded');
+                document.getElementById('results-count').textContent = 'Error loading algorithms';
+            }
+        }
+
+        // Render algorithms
+        function renderAlgorithms(algorithms) {
+            const grid = document.getElementById('algorithms-grid');
+            const noResults = document.getElementById('no-results');
+
+            if (algorithms.length === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            noResults.style.display = 'none';
+            grid.innerHTML = '';
+
+            algorithms.forEach(algo => {
+                const card = document.createElement('div');
+                card.className = 'algorithm-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="badge ${algo.difficulty.toLowerCase()}">${algo.difficulty}</span>
+                    </div>
+                    <h3>${algo.name}</h3>
+                    <p class="type"><i class="fas fa-tag"></i> ${algo.type}</p>
+                    <p class="desc">${algo.description}</p>
+                    <div class="card-actions">
+                        <a href="learn.html?id=${algo.id}" class="btn btn-sm btn-outline">Learn</a>
+                        <a href="playground.html?algo=${algo.id}" class="btn btn-sm">Try It</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-category') === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter algorithms
+            const filtered = category === 'all'
+                ? allAlgorithms
+                : allAlgorithms.filter(algo => algo.category === category);
+
+            renderAlgorithms(filtered);
+            updateResultsCount(filtered.length);
+        }
+
+        // Filter algorithms by search
+        function filterAlgorithms() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+
+            let filtered = currentCategory === 'all'
+                ? allAlgorithms
+                : allAlgorithms.filter(algo => algo.category === currentCategory);
+
+            if (searchTerm) {
+                filtered = filtered.filter(algo =>
+                    algo.name.toLowerCase().includes(searchTerm) ||
+                    algo.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            renderAlgorithms(filtered);
+            updateResultsCount(filtered.length);
+        }
+
+        // Update results count
+        function updateResultsCount(count) {
+            document.getElementById('results-count').textContent =
+                `Showing ${count} algorithm${count !== 1 ? 's' : ''}`;
+        }
+    </script>
+</body>
+
+</html>
