@@ -69,6 +69,7 @@ class Router {
         else if (page === 'dashboard.html') initFunc = 'initDashboard';
         else if (page === 'chatbot.html') initFunc = 'initChatbot';
         else if (page === 'upload.html') initFunc = 'initUpload';
+        else if (page === 'profile.html') initFunc = 'initProfile';
 
         await this.fetchAndRender(page, initFunc);
     }
@@ -127,6 +128,9 @@ class Router {
                 if (container) newContent.appendChild(container.cloneNode(true));
             } else if (url.includes('upload.html')) {
                 const container = doc.querySelector('.upload-container') || doc.querySelector('.container');
+                if (container) newContent.appendChild(container.cloneNode(true));
+            } else if (url.includes('profile.html')) {
+                const container = doc.querySelector('.profile-container') || doc.querySelector('.container');
                 if (container) newContent.appendChild(container.cloneNode(true));
             } else {
                 // Fallback
