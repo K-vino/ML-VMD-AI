@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algorithms - ML VMD AI</title>
+    <title>150+ ML Algorithms - ML VMD AI</title>
+    <meta name="description"
+        content="Explore, learn, and master 150+ machine learning algorithms with interactive visualizations and AI-powered explanations.">
+
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
@@ -12,217 +16,431 @@
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="logo">
-            <i class="fas fa-brain"></i> ML VMD AI
-        </div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="algorithms.html" class="active">Algorithms</a></li>
-            <li><a href="playground.html">Playground</a></li>
-            <li><a href="upload.html">Datasets</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="quiz.html">Quiz</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="chatbot.html">AI Chat</a></li>
-        </ul>
-        <div class="nav-actions">
-            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
-            <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+    <!-- ===================================
+         NAVBAR
+         =================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                ML VMD AI
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="algorithms.html" class="active">Algorithms</a></li>
+                <li><a href="playground.html">Playground</a></li>
+                <li><a href="upload.html">Datasets</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="chatbot.html">AI Chat</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="profile.html" class="profile-icon" aria-label="Profile">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <div class="algorithms-page">
-        <!-- Page Header -->
-        <div class="page-header">
-            <h1 class="page-title">150+ Machine Learning Algorithms</h1>
-            <p class="page-subtitle">Explore, Learn, and Master Every Algorithm</p>
+    <!-- ===================================
+         HEADER SECTION
+         =================================== -->
+    <section class="algorithms-header">
+        <div class="container">
+            <h1 class="page-title animate-fade-in">
+                150+ Machine Learning Algorithms
+            </h1>
+            <p class="page-subtitle animate-fade-in" style="animation-delay: 0.1s;">
+                Explore, Learn, and Master Every Algorithm
+            </p>
+            <div class="ai-subtitle" id="aiSubtitle">
+                <i class="fas fa-robot"></i>
+                <span id="aiSubtitleText">Loading AI-generated insight...</span>
+            </div>
         </div>
+    </section>
 
-        <!-- Search and Filters -->
-        <div class="filters-section">
-            <div class="search-box">
+    <!-- ===================================
+         SEARCH & FILTERS SECTION
+         =================================== -->
+    <section class="filters-section">
+        <div class="container">
+            <!-- Search Box -->
+            <div class="search-box glass">
                 <i class="fas fa-search search-icon"></i>
-                <input type="text" id="search-input" class="search-input" placeholder="Search algorithms by name..."
-                    oninput="filterAlgorithms()">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search algorithms by name..."
+                    aria-label="Search algorithms">
+                <button id="clearSearch" class="clear-search hidden" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
 
-            <div class="category-filters" id="category-filters">
-                <button class="filter-btn active" data-category="all" onclick="filterByCategory('all')">
+            <!-- Category Filters -->
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" data-category="all">
                     All Algorithms
                 </button>
-                <button class="filter-btn" data-category="Linear & Statistical Models"
-                    onclick="filterByCategory('Linear & Statistical Models')">
+                <button class="filter-btn" data-category="Linear & Statistical Models">
                     Linear Models
                 </button>
-                <button class="filter-btn" data-category="Decision Trees & Ensembles"
-                    onclick="filterByCategory('Decision Trees & Ensembles')">
+                <button class="filter-btn" data-category="Decision Trees & Ensembles">
                     Tree & Ensemble
                 </button>
-                <button class="filter-btn" data-category="Support Vector Machines"
-                    onclick="filterByCategory('Support Vector Machines')">
+                <button class="filter-btn" data-category="Support Vector Machines">
                     SVM
                 </button>
-                <button class="filter-btn" data-category="Clustering" onclick="filterByCategory('Clustering')">
+                <button class="filter-btn" data-category="Clustering">
                     Clustering
                 </button>
-                <button class="filter-btn" data-category="Neural Networks & Deep Learning"
-                    onclick="filterByCategory('Neural Networks & Deep Learning')">
+                <button class="filter-btn" data-category="Neural Networks">
                     Deep Learning
                 </button>
+                <button class="filter-btn" data-category="NLP">
+                    NLP
+                </button>
+                <button class="filter-btn" data-category="Time Series Models">
+                    Time Series
+                </button>
+                <button class="filter-btn" data-category="Optimization">
+                    Optimization
+                </button>
+                <button class="filter-btn" data-category="Reinforcement Learning">
+                    Reinforcement Learning
+                </button>
+                <button class="filter-btn" data-category="Dimensionality Reduction">
+                    Dimensionality Reduction
+                </button>
+                <button class="filter-btn" data-category="Bayesian Models">
+                    Probabilistic
+                </button>
+                <button class="filter-btn" data-category="Anomaly Detection">
+                    Anomaly Detection
+                </button>
+                <button class="filter-btn" data-category="Recommender Systems">
+                    Recommenders
+                </button>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-count" id="resultsCount">
+                <i class="fas fa-filter"></i>
+                <span id="countText">Loading algorithms...</span>
             </div>
         </div>
+    </section>
 
-        <!-- Results Info -->
-        <div class="results-info">
-            <span id="results-count">Loading algorithms...</span>
+    <!-- ===================================
+         ALGORITHMS GRID
+         =================================== -->
+    <section class="algorithms-section">
+        <div class="container">
+            <div class="algorithms-grid" id="algorithmsGrid">
+                <!-- Algorithm cards will be injected here -->
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results hidden" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No algorithms found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Loading algorithms...</p>
+            </div>
         </div>
+    </section>
 
-        <!-- Algorithms Grid -->
-        <div class="algorithms-grid" id="algorithms-grid">
-            <!-- Algorithms will be loaded here dynamically -->
+    <!-- ===================================
+         AI RECOMMENDATIONS
+         =================================== -->
+    <section class="ai-recommendations-section">
+        <div class="container">
+            <div class="ai-recommendation-card glass" id="aiRecommendationCard">
+                <div class="recommendation-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Recommendation</h3>
+                </div>
+                <div class="recommendation-content" id="recommendationContent">
+                    <p class="text-muted">View algorithms to get personalized recommendations!</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- No Results -->
-        <div class="no-results" id="no-results" style="display: none;">
-            <i class="fas fa-search"></i>
-            <h3>No algorithms found</h3>
-            <p>Try adjusting your search or filters</p>
+    <!-- ===================================
+         AI EXPLANATION MODAL
+         =================================== -->
+    <div class="modal hidden" id="aiModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content glass">
+            <button class="modal-close" id="modalClose" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-header">
+                <i class="fas fa-robot"></i>
+                <h2 id="modalTitle">AI Explanation</h2>
+            </div>
+
+            <div class="modal-body" id="modalBody">
+                <div class="ai-loading">
+                    <div class="loading-spinner"></div>
+                    <p>AI is analyzing...</p>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Footer -->
+    <!-- ===================================
+         FOOTER
+         =================================== -->
     <footer class="owner-footer">
         <div class="footer-content">
             <div class="owner-info">
-                <h3>VINO K</h3>
-                <p class="subtitle">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+                <h3>ML VMD AI</h3>
+                <p class="subtitle">Your interactive machine learning education platform</p>
             </div>
+
             <div class="contact-details">
                 <p><i class="fas fa-envelope"></i> vk5571859@gmail.com</p>
                 <p><i class="fas fa-phone"></i> +91 63744 51778</p>
                 <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu, India</p>
             </div>
+
             <div class="social-links">
-                <a href="https://linkedin.com/in/vino-k" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://github.com/K-vino" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://kvino.netlify.app" target="_blank"><i class="fas fa-globe"></i> Portfolio</a>
-                <a href="https://youtube.com/@Infotechvmd" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                <a href="https://linkedin.com/in/vino-k" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com/K-vino" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://kvino.netlify.app" target="_blank" rel="noopener">
+                    <i class="fas fa-globe"></i> Portfolio
+                </a>
+                <a href="https://youtube.com/@Infotechvmd" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 ML VMD AI. All rights reserved. Created by VINO K</p>
+
+        ```
+        </button>
+        <a href="profile.html" class="profile-icon" aria-label="Profile">
+            <i class="fas fa-user-circle"></i>
+        </a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
         </div>
-    </footer>
+        </div>
+        </nav>
 
-    <!-- Scripts -->
-    <script src="js/main.js"></script>
-    <script src="js/algorithms_data.js"></script>
-    <script src="js/gemini.js"></script>
-    <script>
-        // Global variables
-        let allAlgorithms = [];
-        let currentCategory = 'all';
+        <!-- ===================================
+         HEADER SECTION
+         =================================== -->
+        <section class="algorithms-header">
+            <div class="container">
+                <h1 class="page-title animate-fade-in">
+                    150+ Machine Learning Algorithms
+                </h1>
+                <p class="page-subtitle animate-fade-in" style="animation-delay: 0.1s;">
+                    Explore, Learn, and Master Every Algorithm
+                </p>
+                <div class="ai-subtitle" id="aiSubtitle">
+                    <i class="fas fa-robot"></i>
+                    <span id="aiSubtitleText">Loading AI-generated insight...</span>
+                </div>
+            </div>
+        </section>
 
-        // Load algorithms on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            loadAlgorithms();
-        });
+        <!-- ===================================
+         SEARCH & FILTERS SECTION
+         =================================== -->
+        <section class="filters-section">
+            <div class="container">
+                <!-- Search Box -->
+                <div class="search-box glass">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search algorithms by name..."
+                        aria-label="Search algorithms">
+                    <button id="clearSearch" class="clear-search hidden" aria-label="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
 
-        // Load algorithms from data file
-        function loadAlgorithms() {
-            if (window.algorithmsData) {
-                allAlgorithms = window.algorithmsData;
-                renderAlgorithms(allAlgorithms);
-                updateResultsCount(allAlgorithms.length);
-            } else {
-                console.error('Algorithms data not loaded');
-                document.getElementById('results-count').textContent = 'Error loading algorithms';
-            }
-        }
+                <!-- Category Filters -->
+                <div class="category-filters" id="categoryFilters">
+                    <button class="filter-btn active" data-category="all">
+                        All Algorithms
+                    </button>
+                    <button class="filter-btn" data-category="Linear & Statistical Models">
+                        Linear Models
+                    </button>
+                    <button class="filter-btn" data-category="Decision Trees & Ensembles">
+                        Tree & Ensemble
+                    </button>
+                    <button class="filter-btn" data-category="Support Vector Machines">
+                        SVM
+                    </button>
+                    <button class="filter-btn" data-category="Clustering">
+                        Clustering
+                    </button>
+                    <button class="filter-btn" data-category="Neural Networks">
+                        Deep Learning
+                    </button>
+                    <button class="filter-btn" data-category="NLP">
+                        NLP
+                    </button>
+                    <button class="filter-btn" data-category="Time Series Models">
+                        Time Series
+                    </button>
+                    <button class="filter-btn" data-category="Optimization">
+                        Optimization
+                    </button>
+                    <button class="filter-btn" data-category="Reinforcement Learning">
+                        Reinforcement Learning
+                    </button>
+                    <button class="filter-btn" data-category="Dimensionality Reduction">
+                        Dimensionality Reduction
+                    </button>
+                    <button class="filter-btn" data-category="Bayesian Models">
+                        Probabilistic
+                    </button>
+                    <button class="filter-btn" data-category="Anomaly Detection">
+                        Anomaly Detection
+                    </button>
+                    <button class="filter-btn" data-category="Recommender Systems">
+                        Recommenders
+                    </button>
+                </div>
 
-        // Render algorithms
-        function renderAlgorithms(algorithms) {
-            const grid = document.getElementById('algorithms-grid');
-            const noResults = document.getElementById('no-results');
+                <!-- Results Count -->
+                <div class="results-count" id="resultsCount">
+                    <i class="fas fa-filter"></i>
+                    <span id="countText">Loading algorithms...</span>
+                </div>
+            </div>
+        </section>
 
-            if (algorithms.length === 0) {
-                grid.style.display = 'none';
-                noResults.style.display = 'block';
-                return;
-            }
+        <!-- ===================================
+         ALGORITHMS GRID
+         =================================== -->
+        <section class="algorithms-section">
+            <div class="container">
+                <div class="algorithms-grid" id="algorithmsGrid">
+                    <!-- Algorithm cards will be injected here -->
+                </div>
 
-            grid.style.display = 'grid';
-            noResults.style.display = 'none';
-            grid.innerHTML = '';
+                <!-- No Results -->
+                <div class="no-results hidden" id="noResults">
+                    <i class="fas fa-search"></i>
+                    <h3>No algorithms found</h3>
+                    <p>Try adjusting your search or filters</p>
+                </div>
 
-            algorithms.forEach(algo => {
-                const card = document.createElement('div');
-                card.className = 'algorithm-card';
-                card.innerHTML = `
-                    <div class="card-header">
-                        <span class="badge ${algo.difficulty.toLowerCase()}">${algo.difficulty}</span>
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    <p>Loading algorithms...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+         AI RECOMMENDATIONS
+         =================================== -->
+        <section class="ai-recommendations-section">
+            <div class="container">
+                <div class="ai-recommendation-card glass" id="aiRecommendationCard">
+                    <div class="recommendation-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Recommendation</h3>
                     </div>
-                    <h3>${algo.name}</h3>
-                    <p class="type"><i class="fas fa-tag"></i> ${algo.type}</p>
-                    <p class="desc">${algo.description}</p>
-                    <div class="card-actions">
-                        <a href="learn.html?id=${algo.id}" class="btn btn-sm btn-outline">Learn</a>
-                        <a href="playground.html?algo=${algo.id}" class="btn btn-sm">Try It</a>
+                    <div class="recommendation-content" id="recommendationContent">
+                        <p class="text-muted">View algorithms to get personalized recommendations!</p>
                     </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+                </div>
+            </div>
+        </section>
 
-        // Filter by category
-        function filterByCategory(category) {
-            currentCategory = category;
+        <!-- ===================================
+         AI EXPLANATION MODAL
+         =================================== -->
+        <div class="modal hidden" id="aiModal">
+            <div class="modal-overlay" id="modalOverlay"></div>
+            <div class="modal-content glass">
+                <button class="modal-close" id="modalClose" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
 
-            // Update active button
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-category') === category) {
-                    btn.classList.add('active');
-                }
-            });
+                <div class="modal-header">
+                    <i class="fas fa-robot"></i>
+                    <h2 id="modalTitle">AI Explanation</h2>
+                </div>
 
-            // Filter algorithms
-            const filtered = category === 'all'
-                ? allAlgorithms
-                : allAlgorithms.filter(algo => algo.category === category);
+                <div class="modal-body" id="modalBody">
+                    <div class="ai-loading">
+                        <div class="loading-spinner"></div>
+                        <p>AI is analyzing...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            renderAlgorithms(filtered);
-            updateResultsCount(filtered.length);
-        }
+        <!-- ===================================
+         FOOTER
+         =================================== -->
+        <footer class="owner-footer">
+            <div class="footer-content">
+                <div class="owner-info">
+                    <h3>ML VMD AI</h3>
+                    <p class="subtitle">Your interactive machine learning education platform</p>
+                </div>
 
-        // Filter algorithms by search
-        function filterAlgorithms() {
-            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+                <div class="contact-details">
+                    <p><i class="fas fa-envelope"></i> vk5571859@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +91 63744 51778</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu, India</p>
+                </div>
 
-            let filtered = currentCategory === 'all'
-                ? allAlgorithms
-                : allAlgorithms.filter(algo => algo.category === currentCategory);
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/vino-k" target="_blank" rel="noopener">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/K-vino" target="_blank" rel="noopener">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://kvino.netlify.app" target="_blank" rel="noopener">
+                        <i class="fas fa-globe"></i> Portfolio
+                    </a>
+                    <a href="https://youtube.com/@Infotechvmd" target="_blank" rel="noopener">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
+            </div>
 
-            if (searchTerm) {
-                filtered = filtered.filter(algo =>
-                    algo.name.toLowerCase().includes(searchTerm) ||
-                    algo.description.toLowerCase().includes(searchTerm)
-                );
-            }
+            <div class="footer-bottom">
+                <p>&copy; 2025 ML VMD AI. All rights reserved. Created by VINO K</p>
+            </div>
+        </footer>
 
-            renderAlgorithms(filtered);
-            updateResultsCount(filtered.length);
-        }
-
-        // Update results count
-        function updateResultsCount(count) {
-            document.getElementById('results-count').textContent =
-                `Showing ${count} algorithm${count !== 1 ? 's' : ''}`;
-        }
-    </script>
+        <!-- Scripts -->
+        <script src="js/algorithms_data.js"></script>
+        <script src="js/ai_popup.js"></script>
+        <script src="js/algorithms.js"></script>
 </body>
 
 </html>
+```

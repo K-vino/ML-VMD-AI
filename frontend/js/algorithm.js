@@ -1,9 +1,13 @@
-document.addEventListener('DOMContentLoaded', async () => {
+window.initAlgorithmDetail = async function () {
+    console.log("Initializing Algorithm Detail Page...");
+
     const urlParams = new URLSearchParams(window.location.search);
     const algoId = urlParams.get('id');
 
     if (!algoId) {
-        window.location.href = 'algorithms.html';
+        // If no ID, redirect to algorithms list
+        if (window.router) window.router.navigate('algorithms.html');
+        else window.location.href = 'algorithms.html';
         return;
     }
 
@@ -36,7 +40,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             tabs.forEach(t => t.classList.remove('active'));
             contents.forEach(c => c.classList.remove('active'));
             tab.classList.add('active');
-            document.getElementById(tab.dataset.tab).classList.add('active');
+            const target = document.getElementById(tab.dataset.tab);
+            if (target) target.classList.add('active');
 
             if (tab.dataset.tab === 'see') loadVisualization();
         });
@@ -44,43 +49,62 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Fetch Algorithm Details
     try {
-        const response = await fetch(`http://localhost:5000/api/algorithm/${algoId}`);
-        if (!response.ok) throw new Error('Algorithm not found');
-        const algoData = await response.json();
+        // In a real app, we might fetch from backend. 
+        // For now, if we have local data, we can use it, or fetch from API.
+        // Assuming the previous implementation was correct about the API endpoint.
+        // If API fails, we can fallback to window.algorithmsData if available.
+
+        let algoData = null;
+
+        try {
+            const response = await fetch(`http://localhost:5000/api/algorithm/${algoId}`);
+            if (response.ok) {
+                algoData = await response.json();
+            }
+        } catch (e) {
+            console.warn("Backend fetch failed, trying local data...");
+        }
+
+        if (!algoData && window.algorithmsData) {
+            algoData = window.algorithmsData.find(a => a.id === algoId);
+        }
+
+        if (!algoData) throw new Error('Algorithm not found');
 
         // Populate UI
-        titleEl.textContent = algoData.name;
-        typeEl.textContent = algoData.type;
-        diffEl.textContent = algoData.difficulty;
+        if (titleEl) titleEl.textContent = algoData.name;
+        if (typeEl) typeEl.textContent = algoData.type;
+        if (diffEl) diffEl.textContent = algoData.difficulty;
 
-        typeEl.className = `badge ${algoData.type.toLowerCase()}`;
-        diffEl.className = `badge ${algoData.difficulty.toLowerCase()}`;
+        if (typeEl) typeEl.className = `badge ${algoData.type ? algoData.type.toLowerCase() : ''}`;
+        if (diffEl) diffEl.className = `badge ${algoData.difficulty ? algoData.difficulty.toLowerCase() : ''}`;
 
-        theoryDesc.textContent = algoData.description;
-        // Mocking intuition/pros/cons if not in backend yet, or assume backend provides it
-        // For now, let's keep the mock fallback for text content if missing
-        theoryIntuition.textContent = algoData.intuition || "Intuition content coming soon...";
+        if (theoryDesc) theoryDesc.textContent = algoData.description;
+        if (theoryIntuition) theoryIntuition.textContent = algoData.intuition || "Intuition content coming soon...";
 
-        theoryProsCons.innerHTML = '';
-        if (algoData.pros) {
-            algoData.pros.forEach(pro => theoryProsCons.innerHTML += `<li>✅ ${pro}</li>`);
-            algoData.cons.forEach(con => theoryProsCons.innerHTML += `<li>❌ ${con}</li>`);
-        } else {
-            theoryProsCons.innerHTML = '<li>Content loading...</li>';
+        if (theoryProsCons) {
+            theoryProsCons.innerHTML = '';
+            if (algoData.pros) {
+                algoData.pros.forEach(pro => theoryProsCons.innerHTML += `<li>✅ ${pro}</li>`);
+                if (algoData.cons) algoData.cons.forEach(con => theoryProsCons.innerHTML += `<li>❌ ${con}</li>`);
+            } else {
+                theoryProsCons.innerHTML = '<li>Content loading...</li>';
+            }
         }
 
         // Setup Practice Params
-        if (algoData.params) {
-            setupParams(algoData.params);
+        if (algoData.params && paramsForm) {
+            setupParams(algoData.params, paramsForm);
         }
 
     } catch (error) {
         console.error("Error loading algorithm:", error);
-        titleEl.textContent = "Error Loading Algorithm";
+        if (titleEl) titleEl.textContent = "Error Loading Algorithm";
     }
 
     // --- Visualization Logic (SEE Tab) ---
     function loadVisualization() {
+        if (!document.getElementById('viz-plot')) return;
         // Simple Plotly mock
         const trace1 = {
             x: [1, 2, 3, 4],
@@ -90,27 +114,30 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
         const layout = {
             title: 'Live Visualization (Mock)',
-            autosize: true
+            autosize: true,
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#fff' }
         };
         Plotly.newPlot('viz-plot', [trace1], layout);
     }
 
     // --- Practice Logic (PRACTICE Tab) ---
-    function setupParams(params) {
-        paramsForm.innerHTML = '';
+    function setupParams(params, form) {
+        form.innerHTML = '';
         params.forEach(param => {
             const div = document.createElement('div');
             div.className = 'form-group';
             let inputHtml = '';
 
             if (param.type === 'select') {
-                inputHtml = `<select name="${param.id}">`;
+                inputHtml = `<select name="${param.id}" class="form-control">`;
                 param.options.forEach(opt => {
                     inputHtml += `<option value="${opt}" ${opt === param.default ? 'selected' : ''}>${opt}</option>`;
                 });
                 inputHtml += `</select>`;
             } else if (param.type === 'boolean') {
-                inputHtml = `<select name="${param.id}">
+                inputHtml = `<select name="${param.id}" class="form-control">
                     <option value="true" ${param.default === true ? 'selected' : ''}>True</option>
                     <option value="false" ${param.default === false ? 'selected' : ''}>False</option>
                  </select>`;
@@ -120,185 +147,209 @@ document.addEventListener('DOMContentLoaded', async () => {
                        value="${param.default}" 
                        min="${param.min || ''}" 
                        max="${param.max || ''}"
-                       step="${param.step || ''}">`;
+                       step="${param.step || ''}"
+                       class="form-control">`;
             }
 
             div.innerHTML = `<label>${param.name}</label>${inputHtml}`;
-            paramsForm.appendChild(div);
+            form.appendChild(div);
         });
     }
 
-    document.getElementById('run-practice').addEventListener('click', async () => {
-        const resultsDiv = document.getElementById('practice-results');
-        resultsDiv.innerHTML = '<p>Training model...</p>';
+    const runPracticeBtn = document.getElementById('run-practice');
+    if (runPracticeBtn) {
+        runPracticeBtn.addEventListener('click', async () => {
+            const resultsDiv = document.getElementById('practice-results');
+            if (resultsDiv) resultsDiv.innerHTML = '<p>Training model...</p>';
 
-        // Gather params
-        const formData = new FormData(paramsForm);
-        const params = {};
-        for (let [key, value] of formData.entries()) {
-            // Simple type conversion
-            if (!isNaN(value) && value !== '') {
-                params[key] = parseFloat(value);
-            } else if (value === 'true') {
-                params[key] = true;
-            } else if (value === 'false') {
-                params[key] = false;
-            } else {
-                params[key] = value;
-            }
-        }
-
-        try {
-            const response = await fetch('http://localhost:5000/api/run-experiment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    algorithm: algoId,
-                    dataset: 'iris', // Default for practice
-                    params: params
-                })
-            });
-
-            const data = await response.json();
-
-            if (data.error) throw new Error(data.error);
-
-            // Display Metrics
-            let metricsHtml = '';
-            for (const [key, val] of Object.entries(data.metrics)) {
-                if (key !== 'confusion_matrix') {
-                    metricsHtml += `
-                        <div class="metric-card">
-                            <h4>${key.toUpperCase()}</h4>
-                            <p class="score">${typeof val === 'number' ? val.toFixed(3) : val}</p>
-                        </div>
-                    `;
+            // Gather params
+            const formData = new FormData(paramsForm);
+            const params = {};
+            for (let [key, value] of formData.entries()) {
+                // Simple type conversion
+                if (!isNaN(value) && value !== '') {
+                    params[key] = parseFloat(value);
+                } else if (value === 'true') {
+                    params[key] = true;
+                } else if (value === 'false') {
+                    params[key] = false;
+                } else {
+                    params[key] = value;
                 }
             }
-            resultsDiv.innerHTML = metricsHtml;
 
-            // Plot
-            if (data.plot_data) {
-                const plotData = data.plot_data;
-                const trace = {
-                    x: plotData.x,
-                    y: plotData.y,
-                    mode: 'markers',
-                    type: 'scatter',
-                    marker: { color: plotData.c || 'blue' }
-                };
-                Plotly.newPlot('practice-plot', [trace], { title: 'Model Results' });
+            try {
+                const response = await fetch('http://localhost:5000/api/run-experiment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        algorithm: algoId,
+                        dataset: 'iris', // Default for practice
+                        params: params
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error) throw new Error(data.error);
+
+                // Display Metrics
+                let metricsHtml = '';
+                if (data.metrics) {
+                    for (const [key, val] of Object.entries(data.metrics)) {
+                        if (key !== 'confusion_matrix') {
+                            metricsHtml += `
+                                <div class="metric-card">
+                                    <h4>${key.toUpperCase()}</h4>
+                                    <p class="score">${typeof val === 'number' ? val.toFixed(3) : val}</p>
+                                </div>
+                            `;
+                        }
+                    }
+                }
+                if (resultsDiv) resultsDiv.innerHTML = metricsHtml;
+
+                // Plot
+                if (data.plot_data) {
+                    const plotData = data.plot_data;
+                    const trace = {
+                        x: plotData.x,
+                        y: plotData.y,
+                        mode: 'markers',
+                        type: 'scatter',
+                        marker: { color: plotData.c || 'blue' }
+                    };
+                    Plotly.newPlot('practice-plot', [trace], {
+                        title: 'Model Results',
+                        paper_bgcolor: 'rgba(0,0,0,0)',
+                        plot_bgcolor: 'rgba(0,0,0,0)',
+                        font: { color: '#fff' }
+                    });
+                }
+
+            } catch (error) {
+                if (resultsDiv) resultsDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
             }
-
-        } catch (error) {
-            resultsDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
-        }
-    });
+        });
+    }
 
     // --- Experience Logic (Upload CSV) ---
-    dropZone.addEventListener('click', () => fileInput.click());
+    if (dropZone && fileInput) {
+        dropZone.addEventListener('click', () => fileInput.click());
 
-    fileInput.addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+        fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
 
-        const formData = new FormData();
-        formData.append('file', file);
+            const formData = new FormData();
+            formData.append('file', file);
 
-        try {
-            const response = await fetch('http://localhost:5000/api/upload', {
-                method: 'POST',
-                body: formData
-            });
-            const data = await response.json();
+            try {
+                const response = await fetch('http://localhost:5000/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
 
-            if (data.error) throw new Error(data.error);
+                if (data.error) throw new Error(data.error);
 
-            // Show Preview
-            datasetPreview.classList.remove('hidden');
-            currentCsvContent = data.csv_content;
+                // Show Preview
+                if (datasetPreview) datasetPreview.classList.remove('hidden');
+                currentCsvContent = data.csv_content;
 
-            // Populate Target Select
-            targetSelect.innerHTML = '';
-            data.columns.forEach(col => {
-                const option = document.createElement('option');
-                option.value = col;
-                option.textContent = col;
-                targetSelect.appendChild(option);
-            });
-
-            // Show Table Preview (First 5 rows)
-            let tableHtml = '<table><thead><tr>';
-            data.columns.forEach(col => tableHtml += `<th>${col}</th>`);
-            tableHtml += '</tr></thead><tbody>';
-            data.preview.forEach(row => {
-                tableHtml += '<tr>';
-                data.columns.forEach(col => tableHtml += `<td>${row[col]}</td>`);
-                tableHtml += '</tr>';
-            });
-            tableHtml += '</tbody></table>';
-            previewTable.innerHTML = tableHtml;
-
-        } catch (error) {
-            alert('Upload failed: ' + error.message);
-        }
-    });
-
-    trainCustomBtn.addEventListener('click', async () => {
-        expResults.classList.remove('hidden');
-        document.getElementById('exp-metrics').innerHTML = 'Training...';
-
-        const targetCol = targetSelect.value;
-
-        // Use default params for now or gather from practice form? 
-        // Let's use default empty params for simplicity in this step
-
-        try {
-            const response = await fetch('http://localhost:5000/api/run-experiment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    algorithm: algoId,
-                    custom_csv: currentCsvContent,
-                    target_col: targetCol,
-                    params: {}
-                })
-            });
-
-            const data = await response.json();
-            if (data.error) throw new Error(data.error);
-
-            // Render Results (Reuse logic or similar)
-            let metricsHtml = '';
-            for (const [key, val] of Object.entries(data.metrics)) {
-                if (key !== 'confusion_matrix') {
-                    metricsHtml += `
-                        <div class="metric-card">
-                            <h4>${key.toUpperCase()}</h4>
-                            <p class="score">${typeof val === 'number' ? val.toFixed(3) : val}</p>
-                        </div>
-                    `;
+                // Populate Target Select
+                if (targetSelect) {
+                    targetSelect.innerHTML = '';
+                    data.columns.forEach(col => {
+                        const option = document.createElement('option');
+                        option.value = col;
+                        option.textContent = col;
+                        targetSelect.appendChild(option);
+                    });
                 }
-            }
-            document.getElementById('exp-metrics').innerHTML = metricsHtml;
 
-            // Plot
-            if (data.plot_data) {
-                const plotData = data.plot_data;
-                const trace = {
-                    x: plotData.x,
-                    y: plotData.y,
-                    mode: 'markers',
-                    type: 'scatter',
-                    marker: { color: plotData.c || 'green' }
-                };
-                Plotly.newPlot('exp-plot', [trace], { title: 'Custom Model Results' });
-            }
+                // Show Table Preview (First 5 rows)
+                if (previewTable) {
+                    let tableHtml = '<table><thead><tr>';
+                    data.columns.forEach(col => tableHtml += `<th>${col}</th>`);
+                    tableHtml += '</tr></thead><tbody>';
+                    data.preview.forEach(row => {
+                        tableHtml += '<tr>';
+                        data.columns.forEach(col => tableHtml += `<td>${row[col]}</td>`);
+                        tableHtml += '</tr>';
+                    });
+                    tableHtml += '</tbody></table>';
+                    previewTable.innerHTML = tableHtml;
+                }
 
-        } catch (error) {
-            document.getElementById('exp-metrics').innerHTML = `<p class="error">Error: ${error.message}</p>`;
-        }
-    });
+            } catch (error) {
+                alert('Upload failed: ' + error.message);
+            }
+        });
+    }
+
+    if (trainCustomBtn) {
+        trainCustomBtn.addEventListener('click', async () => {
+            if (expResults) expResults.classList.remove('hidden');
+            const metricsDiv = document.getElementById('exp-metrics');
+            if (metricsDiv) metricsDiv.innerHTML = 'Training...';
+
+            const targetCol = targetSelect ? targetSelect.value : null;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/run-experiment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        algorithm: algoId,
+                        custom_csv: currentCsvContent,
+                        target_col: targetCol,
+                        params: {}
+                    })
+                });
+
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+
+                // Render Results
+                let metricsHtml = '';
+                if (data.metrics) {
+                    for (const [key, val] of Object.entries(data.metrics)) {
+                        if (key !== 'confusion_matrix') {
+                            metricsHtml += `
+                                <div class="metric-card">
+                                    <h4>${key.toUpperCase()}</h4>
+                                    <p class="score">${typeof val === 'number' ? val.toFixed(3) : val}</p>
+                                </div>
+                            `;
+                        }
+                    }
+                }
+                if (metricsDiv) metricsDiv.innerHTML = metricsHtml;
+
+                // Plot
+                if (data.plot_data) {
+                    const plotData = data.plot_data;
+                    const trace = {
+                        x: plotData.x,
+                        y: plotData.y,
+                        mode: 'markers',
+                        type: 'scatter',
+                        marker: { color: plotData.c || 'green' }
+                    };
+                    Plotly.newPlot('exp-plot', [trace], {
+                        title: 'Custom Model Results',
+                        paper_bgcolor: 'rgba(0,0,0,0)',
+                        plot_bgcolor: 'rgba(0,0,0,0)',
+                        font: { color: '#fff' }
+                    });
+                }
+
+            } catch (error) {
+                if (metricsDiv) metricsDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+            }
+        });
+    }
 
     // --- AI Integration ---
     const modal = document.getElementById('ai-modal');
@@ -308,16 +359,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('.ai-explain-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
             const topic = btn.dataset.topic;
-            modal.classList.remove('hidden');
-            aiResponse.textContent = "Thinking...";
+            if (modal) modal.classList.remove('hidden');
+            if (aiResponse) aiResponse.textContent = "Thinking...";
 
-            const prompt = `Explain the ${topic} of ${titleEl.textContent} in simple terms for a beginner.`;
-            const response = await window.askGemini(prompt);
-            aiResponse.textContent = response;
+            const prompt = `Explain the ${topic} of ${titleEl ? titleEl.textContent : 'this algorithm'} in simple terms for a beginner.`;
+            const response = window.askGemini ? await window.askGemini(prompt) : "AI not available.";
+            if (aiResponse) aiResponse.textContent = response;
         });
     });
 
-    closeModal.addEventListener('click', () => {
-        modal.classList.add('hidden');
-    });
-});
+    if (closeModal && modal) {
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+    }
+};

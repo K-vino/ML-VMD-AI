@@ -150,9 +150,19 @@ def train_model(algorithm_id, dataset_name, params, custom_csv=None, target_col=
     # Load Data
     if custom_csv:
         df = pd.read_csv(io.StringIO(custom_csv))
-        target = target_col
-        # Simple heuristic for task type if not provided
-        if df[target].nunique() < 10:
+        if not target:
+            raise ValueError("Target column must be specified for custom datasets.")
+        
+        if target not in df.columns:
+            raise ValueError(f"Target column '{target}' not found in CSV.")
+
+        # Heuristic for task type
+        unique_values = df[target].nunique()
+        dtype = df[target].dtype
+        
+        if pd.api.types.is_object_dtype(dtype) or pd.api.types.is_bool_dtype(dtype) or pd.api.types.is_categorical_dtype(dtype):
+             task_type = 'classification'
+        elif unique_values < 20: # Threshold for categorical numeric
              task_type = 'classification'
         else:
              task_type = 'regression'

@@ -115,6 +115,13 @@ def get_algorithm_details(algo_id):
         return jsonify(algo)
     return jsonify({"error": "Algorithm not found"}), 404
 
+@app.route('/api/hyperparams/<string:algo_id>', methods=['GET'])
+def get_hyperparams(algo_id):
+    algo = next((item for item in ALGORITHMS if item["id"] == algo_id), None)
+    if algo:
+        return jsonify(algo.get("params", []))
+    return jsonify({"error": "Algorithm not found"}), 404
+
 @app.route('/api/run-experiment', methods=['POST'])
 def run_experiment():
     try:
@@ -122,16 +129,16 @@ def run_experiment():
         algo_id = data.get('algorithm')
         dataset = data.get('dataset')
         params = data.get('params', {})
-        custom_csv = data.get('custom_csv') # Optional: raw CSV string
+        custom_csv = data.get('custom_csv') # Raw CSV string from frontend
         target_col = data.get('target_col')
 
         # Clean params (convert types if necessary)
         # For simplicity, we assume frontend sends correct types or we cast them here
-        # e.g., "5" -> 5 for integers
         
         result = train_model(algo_id, dataset, params, custom_csv, target_col)
         return jsonify(result)
     except Exception as e:
+        print(f"Training Error: {e}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/api/upload', methods=['POST'])
@@ -146,13 +153,17 @@ def upload_dataset():
         try:
             df = pd.read_csv(file)
             columns = df.columns.tolist()
-            preview = df.head(5).to_dict(orient='records')
-            # In a real app, save file to disk or return content for frontend to hold
-            # For now, we return columns for target selection
+            preview = df.head(10).to_dict(orient='records')
+            
+            # Return CSV content to frontend so it can be sent back during training
+            # In a production app, we would save this to a temp file or S3
+            csv_content = df.to_csv(index=False)
+            
             return jsonify({
                 "columns": columns,
                 "preview": preview,
-                "csv_content": df.to_csv(index=False) # Return content to frontend to send back on train
+                "csv_content": csv_content,
+                "filename": file.filename
             })
         except Exception as e:
             return jsonify({"error": str(e)}), 500

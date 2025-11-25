@@ -221,7 +221,10 @@ class AIAssistant {
             this.showResponse(answer);
         } catch (error) {
             console.error('AI Error:', error);
-            this.showError('Sorry, I encountered an error. Please try again.');
+            const errorMessage = error.message.includes('Rate limit')
+                ? "I'm receiving too many requests right now. Please wait a minute and try again."
+                : "Sorry, I encountered an error. Please check your connection and try again.";
+            this.showError(errorMessage);
         } finally {
             this.askBtn.disabled = false;
         }
@@ -251,6 +254,9 @@ class AIAssistant {
         });
 
         if (!response.ok) {
+            if (response.status === 429) {
+                throw new Error('Rate limit exceeded. Please wait a moment before trying again.');
+            }
             throw new Error(`API Error: ${response.status}`);
         }
 
@@ -372,7 +378,8 @@ class StatsCounter {
 // ===================================
 // INITIALIZE ON PAGE LOAD
 // ===================================
-document.addEventListener('DOMContentLoaded', () => {
+window.initHome = function () {
+    console.log("Initializing Home...");
     // Load saved theme
     const savedTheme = localStorage.getItem('theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -400,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.log('🚀 ML VMD AI Homepage Loaded Successfully!');
     console.log('Created by VINO K');
-});
+};
 
 // ===================================
 // UTILITY FUNCTIONS
@@ -420,8 +427,6 @@ function setActiveNavLink() {
         }
     });
 }
-
-setActiveNavLink();
 
 // Prevent default behavior for demo project links
 document.addEventListener('click', (e) => {

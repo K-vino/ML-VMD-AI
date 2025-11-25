@@ -10,9 +10,14 @@
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/playground.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
+
+    <!-- External Libs -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -52,306 +57,302 @@
     </nav>
 
     <!-- ===================================
-         HERO SECTION
+         MAIN CONTENT AREA (SPA)
          =================================== -->
-    <section class="hero-section">
-        <div class="hero-background"></div>
-        <div class="hero-particles" id="heroParticles"></div>
+    <div id="app-content">
+        <!-- Default Home Content -->
 
-        <div class="hero-content">
-            <h1 class="hero-title">
-                Learn Machine Learning<br>
-                Interactively with ML VMD AI
-            </h1>
-            <p class="hero-subtitle">
-                Explore 150+ ML Algorithms • Visual Labs • AI Explanations • Real-Time Training
-            </p>
-            <div class="hero-buttons">
-                <a href="algorithms.html" class="hero-btn hero-btn-primary">
-                    <i class="fas fa-rocket"></i>
-                    Start Learning
-                </a>
-                <a href="playground.html" class="hero-btn hero-btn-secondary">
-                    <i class="fas fa-play"></i>
-                    Try Playground
-                </a>
-                <a href="chatbot.html" class="hero-btn hero-btn-secondary">
-                    <i class="fas fa-robot"></i>
-                    Ask AI
-                </a>
-            </div>
-        </div>
-    </section>
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-background"></div>
+            <div class="hero-particles" id="heroParticles"></div>
 
-    <!-- ===================================
-         STATS SECTION
-         =================================== -->
-    <section class="stats-section">
-        <div class="stats-grid">
-            <div class="stat-item animate-fade-in">
-                <div class="stat-number">150+</div>
-                <div class="stat-label">ML Algorithms</div>
-            </div>
-            <div class="stat-item animate-fade-in" style="animation-delay: 0.1s;">
-                <div class="stat-number">14</div>
-                <div class="stat-label">Categories</div>
-            </div>
-            <div class="stat-item animate-fade-in" style="animation-delay: 0.2s;">
-                <div class="stat-number">10+</div>
-                <div class="stat-label">Mini Projects</div>
-            </div>
-            <div class="stat-item animate-fade-in" style="animation-delay: 0.3s;">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Free & Open</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================
-         PLATFORM FEATURES SECTION
-         =================================== -->
-    <section class="features-section">
-        <div class="container">
-            <h2 class="section-title">Platform Features</h2>
-            <p class="section-subtitle">Everything you need to master machine learning</p>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-                    <h3 class="feature-title">LEARN</h3>
-                    <p class="feature-description">
-                        Master theory, intuition, mathematics, and real-world use cases for every algorithm.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <h3 class="feature-title">SEE</h3>
-                    <p class="feature-description">
-                        Visualize decision boundaries, clustering patterns, and model behaviors in real-time.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="feature-title">PRACTICE</h3>
-                    <p class="feature-description">
-                        Interactive ML playground with adjustable hyperparameters and instant feedback.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3 class="feature-title">EXPERIENCE</h3>
-                    <p class="feature-description">
-                        Upload your CSV, compare models, and generate AI-powered insights automatically.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================
-         MINI PROJECTS SECTION
-         =================================== -->
-    <section class="projects-section">
-        <div class="container">
-            <h2 class="section-title">Hands-On Mini Projects</h2>
-            <p class="section-subtitle">Apply your knowledge with real-world projects</p>
-
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-heartbeat"></i>
-                    </div>
-                    <h3 class="project-title">Heart Disease Prediction</h3>
-                    <p class="project-description">
-                        Predict heart disease risk using patient medical data and classification algorithms.
-                    </p>
-                    <a href="projects.html?project=heart-disease" class="project-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Try Project
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Learn Machine Learning<br>
+                    Interactively with ML VMD AI
+                </h1>
+                <p class="hero-subtitle">
+                    Explore 150+ ML Algorithms • Visual Labs • AI Explanations • Real-Time Training
+                </p>
+                <div class="hero-buttons">
+                    <a href="algorithms.html" class="hero-btn hero-btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Start Learning
                     </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <h3 class="project-title">House Price Prediction</h3>
-                    <p class="project-description">
-                        Estimate house prices based on features like location, size, and amenities.
-                    </p>
-                    <a href="projects.html?project=house-price" class="project-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Try Project
+                    <a href="playground.html" class="hero-btn hero-btn-secondary">
+                        <i class="fas fa-play"></i>
+                        Try Playground
                     </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h3 class="project-title">Spam Classifier</h3>
-                    <p class="project-description">
-                        Build a text classification model to detect spam emails and messages.
-                    </p>
-                    <a href="projects.html?project=spam-classifier" class="project-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Try Project
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3 class="project-title">Iris Classification</h3>
-                    <p class="project-description">
-                        Classify iris flowers into species using the classic iris dataset.
-                    </p>
-                    <a href="projects.html?project=iris" class="project-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Try Project
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3 class="project-title">Customer Segmentation</h3>
-                    <p class="project-description">
-                        Group customers into segments using clustering algorithms for targeted marketing.
-                    </p>
-                    <a href="projects.html?project=customer-segmentation" class="project-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Try Project
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-newspaper"></i>
-                    </div>
-                    <h3 class="project-title">Fake News Detection</h3>
-                    <p class="project-description">
-                        Identify fake news articles using NLP and machine learning techniques.
-                    </p>
-                    <a href="projects.html?project=fake-news" class="project-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Try Project
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================
-         AI ASSISTANT SECTION
-         =================================== -->
-    <section class="ai-section">
-        <div class="ai-container">
-            <h2 class="section-title">Ask ML VMD AI Anything</h2>
-            <p class="section-subtitle">Get instant AI-powered answers to your ML questions</p>
-
-            <div class="ai-input-area">
-                <div class="ai-input-group">
-                    <input type="text" id="aiInput" class="ai-input"
-                        placeholder="Ask me anything about machine learning..." aria-label="AI question input">
-                    <button id="askAiBtn" class="ai-btn">
-                        <i class="fas fa-paper-plane"></i>
+                    <a href="chatbot.html" class="hero-btn hero-btn-secondary">
+                        <i class="fas fa-robot"></i>
                         Ask AI
-                    </button>
-                </div>
-
-                <div class="ai-suggestions">
-                    <button class="suggestion-chip" data-question="Explain Random Forest">
-                        Explain Random Forest
-                    </button>
-                    <button class="suggestion-chip" data-question="Which algorithm should I use for classification?">
-                        Which algorithm should I use?
-                    </button>
-                    <button class="suggestion-chip" data-question="Why is my model accuracy low?">
-                        Why is my accuracy low?
-                    </button>
-                </div>
-            </div>
-
-            <div class="ai-output" id="aiOutput">
-                <div class="ai-loading" id="aiLoading">
-                    <i class="fas fa-robot"></i>
-                    <span>AI is thinking</span>
-                    <div class="loading-dots">
-                        <div class="loading-dot"></div>
-                        <div class="loading-dot"></div>
-                        <div class="loading-dot"></div>
-                    </div>
-                </div>
-                <div class="ai-response" id="aiResponse"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================
-         CREATOR SECTION
-         =================================== -->
-    <section class="creator-section">
-        <div class="container">
-            <h2 class="section-title mb-5">About the Creator</h2>
-
-            <div class="creator-card">
-                <div class="creator-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-
-                <h3 class="creator-name">VINO K</h3>
-                <p class="creator-title">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
-
-                <div class="creator-details">
-                    <div class="detail-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>vk5571859@gmail.com</span>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+91 63744 51778</span>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Salem, Tamil Nadu, India</span>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <a href="https://linkedin.com/in/vino-k" target="_blank" rel="noopener" class="social-link">
-                        <i class="fab fa-linkedin"></i>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/K-vino" target="_blank" rel="noopener" class="social-link">
-                        <i class="fab fa-github"></i>
-                        GitHub
-                    </a>
-                    <a href="https://kvino.netlify.app" target="_blank" rel="noopener" class="social-link">
-                        <i class="fas fa-globe"></i>
-                        Portfolio
-                    </a>
-                    <a href="https://youtube.com/@Infotechvmd" target="_blank" rel="noopener" class="social-link">
-                        <i class="fab fa-youtube"></i>
-                        YouTube
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item animate-fade-in">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">ML Algorithms</div>
+                </div>
+                <div class="stat-item animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-item animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Mini Projects</div>
+                </div>
+                <div class="stat-item animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free & Open</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLATFORM FEATURES SECTION -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Platform Features</h2>
+                <p class="section-subtitle">Everything you need to master machine learning</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="feature-title">LEARN</h3>
+                        <p class="feature-description">
+                            Master theory, intuition, mathematics, and real-world use cases for every algorithm.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="feature-title">SEE</h3>
+                        <p class="feature-description">
+                            Visualize decision boundaries, clustering patterns, and model behaviors in real-time.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="feature-title">PRACTICE</h3>
+                        <p class="feature-description">
+                            Interactive ML playground with adjustable hyperparameters and instant feedback.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">EXPERIENCE</h3>
+                        <p class="feature-description">
+                            Upload your CSV, compare models, and generate AI-powered insights automatically.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINI PROJECTS SECTION -->
+        <section class="projects-section">
+            <div class="container">
+                <h2 class="section-title">Hands-On Mini Projects</h2>
+                <p class="section-subtitle">Apply your knowledge with real-world projects</p>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="project-title">Heart Disease Prediction</h3>
+                        <p class="project-description">
+                            Predict heart disease risk using patient medical data and classification algorithms.
+                        </p>
+                        <a href="projects.html?project=heart-disease" class="project-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Try Project
+                        </a>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="project-title">House Price Prediction</h3>
+                        <p class="project-description">
+                            Estimate house prices based on features like location, size, and amenities.
+                        </p>
+                        <a href="projects.html?project=house-price" class="project-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Try Project
+                        </a>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="project-title">Spam Classifier</h3>
+                        <p class="project-description">
+                            Build a text classification model to detect spam emails and messages.
+                        </p>
+                        <a href="projects.html?project=spam-classifier" class="project-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Try Project
+                        </a>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="project-title">Iris Classification</h3>
+                        <p class="project-description">
+                            Classify iris flowers into species using the classic iris dataset.
+                        </p>
+                        <a href="projects.html?project=iris" class="project-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Try Project
+                        </a>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="project-title">Customer Segmentation</h3>
+                        <p class="project-description">
+                            Group customers into segments using clustering algorithms for targeted marketing.
+                        </p>
+                        <a href="projects.html?project=customer-segmentation" class="project-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Try Project
+                        </a>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3 class="project-title">Fake News Detection</h3>
+                        <p class="project-description">
+                            Identify fake news articles using NLP and machine learning techniques.
+                        </p>
+                        <a href="projects.html?project=fake-news" class="project-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Try Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT SECTION -->
+        <section class="ai-section">
+            <div class="ai-container">
+                <h2 class="section-title">Ask ML VMD AI Anything</h2>
+                <p class="section-subtitle">Get instant AI-powered answers to your ML questions</p>
+
+                <div class="ai-input-area">
+                    <div class="ai-input-group">
+                        <input type="text" id="aiInput" class="ai-input"
+                            placeholder="Ask me anything about machine learning..." aria-label="AI question input">
+                        <button id="askAiBtn" class="ai-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Ask AI
+                        </button>
+                    </div>
+
+                    <div class="ai-suggestions">
+                        <button class="suggestion-chip" data-question="Explain Random Forest">
+                            Explain Random Forest
+                        </button>
+                        <button class="suggestion-chip"
+                            data-question="Which algorithm should I use for classification?">
+                            Which algorithm should I use?
+                        </button>
+                        <button class="suggestion-chip" data-question="Why is my model accuracy low?">
+                            Why is my accuracy low?
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ai-output" id="aiOutput">
+                    <div class="ai-loading" id="aiLoading">
+                        <i class="fas fa-robot"></i>
+                        <span>AI is thinking</span>
+                        <div class="loading-dots">
+                            <div class="loading-dot"></div>
+                            <div class="loading-dot"></div>
+                            <div class="loading-dot"></div>
+                        </div>
+                    </div>
+                    <div class="ai-response" id="aiResponse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREATOR SECTION -->
+        <section class="creator-section">
+            <div class="container">
+                <h2 class="section-title mb-5">About the Creator</h2>
+
+                <div class="creator-card">
+                    <div class="creator-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <h3 class="creator-name">VINO K</h3>
+                    <p class="creator-title">Data Scientist | AWS Cloud Practitioner | Python Developer</p>
+
+                    <div class="creator-details">
+                        <div class="detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>vk5571859@gmail.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 63744 51778</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Salem, Tamil Nadu, India</span>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://linkedin.com/in/vino-k" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/K-vino" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://kvino.netlify.app" target="_blank" rel="noopener" class="social-link">
+                            <i class="fas fa-globe"></i>
+                            Portfolio
+                        </a>
+                        <a href="https://youtube.com/@Infotechvmd" target="_blank" rel="noopener" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                            YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- ===================================
          FOOTER
@@ -391,7 +392,18 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="js/algorithms_data.js"></script>
+    <script src="js/gemini.js"></script>
     <script src="js/home.js"></script>
+    <script src="js/playground.js"></script>
+    <script src="js/ai_popup.js"></script>
+    <script src="js/algorithms.js"></script>
+    <script src="js/algorithm.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/router.js"></script>
 </body>
 
 </html>
